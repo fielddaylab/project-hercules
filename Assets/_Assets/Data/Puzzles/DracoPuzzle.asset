@@ -98,6 +98,7 @@ MonoBehaviour:
       m_HashValue: 4198380653
     Object2:
       m_HashValue: 2554728813
+  Constellation: 2
   PuzzleCoordinates:
     RightAscension:
       Hours: 16

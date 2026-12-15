@@ -5,12 +5,12 @@ using FieldDay;
 using FieldDay.Systems;
 using BeauRoutine;
 using FieldDay.Scripting;
+using System.Text;
 
 namespace Astro
 {
     [SysUpdate(GameLoopPhase.Update, 500, AstroGame.AnySubmissionUpdateMask)] // After Interactable Select System
     public class InteractSelectSlotSystem : ComponentSystemBehaviour<InteractSelectSlot, LabInteractable> {
-
         public override bool HasWork() {
             return base.HasWork() && (Find.State<ViewState>().ActiveNode?.AllowSlotSelection ?? false);
         }
@@ -18,6 +18,11 @@ namespace Astro
         public override void ProcessWorkForComponent(InteractSelectSlot primary, LabInteractable secondary, float deltaTime)
         {
             if (!secondary.InteractReceived) { return; }
+
+            if (primary.DataSlot != null && primary.DataSlot.IsSource && primary.DataSlot.Displays.Length > 0) {
+                PacketTransferDataUtility.DispatchEvent(primary.DataSlot, GameEvents.ClickToolLoad);
+            }
+
             if (!primary.DataSlot.IsActive || primary.DataSlot.IsHidingData) { return; }
 
             var transferState = Find.State<DataTransferState>();

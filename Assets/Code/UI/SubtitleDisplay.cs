@@ -11,6 +11,7 @@ using BeauUtil;
 using UnityEngine.UI;
 using Astro.Audio;
 using BeauUtil.UI;
+using FieldDay.Scripting;
 
 namespace Astro {
     public class SubtitleDisplay : SharedRoutinePanel, IRegistrationCallbacks, IOnGuiUpdate {
@@ -36,6 +37,7 @@ namespace Astro {
         //[NonSerialized] private VoxWaveform m_CurrentWaveform;
         [NonSerialized] private bool m_UpdateRegistered;
 
+        [NonSerialized] private SubtitleLogData m_CurrentDisplayLogData = default;
         [NonSerialized] private bool m_SubtitlesEnabled = true;
 
         private Routine m_BounceAnim;
@@ -66,9 +68,21 @@ namespace Astro {
         #region Handlers
 
         private void HandleDisplayRequest(SubtitleDisplayData data) {
+            // DialogueAudioStart event
+            var scriptDB = Find.State<ScriptDatabase>();
+            ScriptDBUtility.TryLookupCustomLineCode(scriptDB, VoxUtility.GetLineCode(data.VoxHandle), out m_CurrentDisplayLogData.LineId);
+            m_CurrentDisplayLogData.ScriptContent = data.Subtitle.Data;
+            m_CurrentDisplayLogData.CharacterId = data.CharacterId;
+
+            AstroGame.Events.Dispatch(GameEvents.SubtitleDataChanged, EvtArgs.Box(m_CurrentDisplayLogData));
+            AstroGame.Events.Dispatch(GameEvents.DialogueAudioStart);
+            
             if (!m_SubtitlesEnabled || data.Priority < m_CurrentDisplayData.Priority || string.IsNullOrEmpty(data.Subtitle.Data)) {
                 return;
             }
+
+            // DialogueSubtitleStart event
+            AstroGame.Events.Dispatch(GameEvents.DialogueTextDisplayed);
 
             m_CurrentDisplayData = data;
             SyncDisplayedData(data);
@@ -85,8 +99,13 @@ namespace Astro {
                 return;
             }
 
+            // DialogueAudioEnd event
+            AstroGame.Events.Dispatch(GameEvents.DialogueAudioEnd);
+
             m_CurrentDisplayData = default;
             //m_CurrentWaveform = default;
+
+            AstroGame.Events.Dispatch(GameEvents.SubtitleDataChanged, EvtArgs.Box(m_CurrentDisplayLogData));
             Hide(0.5f);
         }
 

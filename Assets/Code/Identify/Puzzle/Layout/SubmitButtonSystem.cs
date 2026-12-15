@@ -53,6 +53,9 @@ namespace Astro {
                 reviewState.CurrentSubmission = ReviewSubmissionType.Puzzle;
                 btn.PuzzleLoadingCollider.SetActive(true);
                 Routine.Start(btn.SetButtonActive(false));
+
+                AstroGame.Events.Dispatch(GameEvents.ClickSubmitPuzzle);
+
                 return true;
             }
             return false;
@@ -83,6 +86,9 @@ namespace Astro {
             } else if (rgs.SelectedMaterials != 0){
                 console.PlayMaterials(rgs.SelectedMaterials);
             }
+            AstroGame.Events.Dispatch(GameEvents.SubmittedStarChanged);
+            AstroGame.Events.Dispatch(GameEvents.ClickSubmitStarId);
+
             return true;
         }
     }
