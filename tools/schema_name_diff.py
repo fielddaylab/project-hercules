@@ -128,7 +128,24 @@ def parse_logging(path):
     keys = set()
     m = re.search(r"\bSubmitGameState\s*\([^)]*\)\s*\{", src)
     if m:
-        block = src[m.end(): m.end() + 6000]
+        # track braces so only the top-level keys of SubmitGameState are seen;
+        # nested helpers (AppendLogicPuzzle etc.) are separate methods and the
+        # engine gate's flat 6000-char window would otherwise pick them up.
+        depth = 1
+        i = m.end()
+        n = len(src)
+        while i < n and depth > 0:
+            c = src[i]
+            if c == '"':
+                i += 1
+                while i < n and src[i] != '"':
+                    i += 2 if src[i] == "\\" else 1
+            elif c == "{":
+                depth += 1
+            elif c == "}":
+                depth -= 1
+            i += 1
+        block = src[m.end():max(i - 1, m.end())]
         keys = set(re.findall(r"\.(?:Field|BeginArray|BeginObject)\(\s*\"([a-z0-9_]+)\"", block))
     return events, keys
 
