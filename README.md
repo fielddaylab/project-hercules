@@ -1427,3 +1427,357 @@ Fires when a submitted decoder guess is incorrect.
 
 > **Note:** the logging method exists in `Logging.cs` but is not yet registered with the game-event system, so it does not fire in the shipped game. Wired up by C4.
 
+
+<a name="DocumentsPostIts"/>
+
+### Documents & Post-its
+
+1. [new_document_received](#new_document_received)
+2. [click_view_document](#click_view_document)
+3. [click_document_flip](#click_document_flip)
+4. [click_dismiss_document](#click_dismiss_document)
+5. [postit_received](#postit_received)
+6. [click_dismiss_postit](#click_dismiss_postit)
+7. [grab_post_it](#grab_post_it)
+8. [place_post_it](#place_post_it)
+9. [post_it_match_accepted](#post_it_match_accepted)
+10. [post_it_match_rejected](#post_it_match_rejected)
+
+<a name="new_document_received"/>
+
+#### new_document_received
+
+Fires when the player receives a new document.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| document_id | Identifier of the received document (`DocumentIDs` value) |
+
+<a name="click_view_document"/>
+
+#### click_view_document
+
+Fires when the player views a document they already have.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| document_id | Identifier of the viewed document (`DocumentIDs` value) |
+
+> **Known defect (fixed by C3):** the `LogClickViewDocument` method currently emits `new_document_received`, so viewing a document is indistinguishable from receiving one. C3 makes it emit its own `click_view_document` event.
+
+<a name="click_document_flip"/>
+
+#### click_document_flip
+
+Fires when the player flips a document over.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| document_id | Identifier of the flipped document (`DocumentIDs` value) |
+| to_side | `FRONT` or `BACK`: the side now showing |
+
+<a name="click_dismiss_document"/>
+
+#### click_dismiss_document
+
+Fires when the player closes a document.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+
+> **Note:** the logger currently attaches no parameters to this event; adding `document_id` is marked as a TODO in `Logging.cs`.
+
+<a name="postit_received"/>
+
+#### postit_received
+
+Fires when the player receives a new post-it.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| postit_id | Identifier of the received post-it (`PostItIDs` value) |
+
+<a name="click_dismiss_postit"/>
+
+#### click_dismiss_postit
+
+Fires when the player dismisses a post-it.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| postit_id | Identifier of the dismissed post-it (`PostItIDs` value) |
+
+<a name="grab_post_it"/>
+
+#### grab_post_it
+
+Fires when the player picks up a post-it to move it.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| postit_id | Identifier of the picked-up post-it (`PostItIDs` value) |
+
+<a name="place_post_it"/>
+
+#### place_post_it
+
+Fires when the player drops a post-it onto a target.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| postit_id | Identifier of the placed post-it (`PostItIDs` value) |
+| target_id | Where the post-it was placed: a `DocumentIDs` value, or `BOARD` for the board itself |
+| correct_target | The correct target for this post-it (`DocumentIDs` value) |
+
+<a name="post_it_match_accepted"/>
+
+#### post_it_match_accepted
+
+Fires when a placed post-it matches its target and is accepted.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| postit_id | Identifier of the matched post-it (`PostItIDs` value) |
+
+<a name="post_it_match_rejected"/>
+
+#### post_it_match_rejected
+
+Fires when a placed post-it does not match its target.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| postit_id | Identifier of the misplaced post-it (`PostItIDs` value) |
+| target_id | Where the post-it was placed: a `DocumentIDs` value, or `BOARD` |
+| correct_target | The correct target for this post-it (`DocumentIDs` value) |
+
+
+<a name="Radio"/>
+
+### Radio
+
+1. [start_radio_adjust](#start_radio_adjust)
+2. [end_radio_adjust](#end_radio_adjust)
+3. [radio_secret_found](#radio_secret_found)
+
+<a name="start_radio_adjust"/>
+
+#### start_radio_adjust
+
+Fires when the player begins adjusting the radio.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| radio_frequency | The radio frequency at the start of the adjustment |
+
+<a name="end_radio_adjust"/>
+
+#### end_radio_adjust
+
+Fires when the player stops adjusting the radio.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| radio_frequency | The radio frequency at the end of the adjustment |
+
+<a name="radio_secret_found"/>
+
+#### radio_secret_found
+
+Fires when the player tunes the radio to a secret channel and uncovers a hidden message.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| message_id | Identifier of the secret message found |
+| radio_frequency | The frequency of the secret channel |
+
+
+<a name="Settings"/>
+
+### Settings
+
+1. [set_volume](#set_volume)
+2. [toggle_fullscreen](#toggle_fullscreen)
+3. [toggle_camera_drift](#toggle_camera_drift)
+
+<a name="set_volume"/>
+
+#### set_volume
+
+Fires when the player changes the volume of an audio bus.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| audio_bus | The bus adjusted: `MASTER`, `VOICE`, `MUSIC`, or `SFX` |
+| new_volume | The new volume level (float) |
+
+> **Note:** the logging method exists in `Logging.cs` but is not yet registered with the game-event system, so it does not fire in the shipped game. Wired up by C4.
+
+<a name="toggle_fullscreen"/>
+
+#### toggle_fullscreen
+
+Fires when the player toggles fullscreen mode.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| toggled | `ON` or `OFF`: the new fullscreen state |
+
+> **Note:** the logging method exists in `Logging.cs` but is not yet registered with the game-event system, so it does not fire in the shipped game. Wired up by C4.
+
+<a name="toggle_camera_drift"/>
+
+#### toggle_camera_drift
+
+Fires when the player toggles the camera-drift effect.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| toggled | `ON` or `OFF`: the new camera-drift state |
+
+> **Note:** the logging method exists in `Logging.cs` but is not yet registered with the game-event system, so it does not fire in the shipped game. Wired up by C4.
+
