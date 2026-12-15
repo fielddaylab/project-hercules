@@ -37,8 +37,8 @@ namespace Astro {
         //[NonSerialized] private VoxWaveform m_CurrentWaveform;
         [NonSerialized] private bool m_UpdateRegistered;
 
-        [NonSerialized] private bool m_SubtitlesEnabled = true;
         [NonSerialized] private SubtitleLogData m_CurrentDisplayLogData = default;
+        [NonSerialized] private bool m_SubtitlesEnabled = true;
 
         private Routine m_BounceAnim;
 
@@ -76,7 +76,7 @@ namespace Astro {
 
             AstroGame.Events.Dispatch(GameEvents.SubtitleDataChanged, EvtArgs.Box(m_CurrentDisplayLogData));
             AstroGame.Events.Dispatch(GameEvents.DialogueAudioStart);
-
+            
             if (!m_SubtitlesEnabled || data.Priority < m_CurrentDisplayData.Priority || string.IsNullOrEmpty(data.Subtitle.Data)) {
                 return;
             }
@@ -106,7 +106,6 @@ namespace Astro {
             //m_CurrentWaveform = default;
 
             AstroGame.Events.Dispatch(GameEvents.SubtitleDataChanged, EvtArgs.Box(m_CurrentDisplayLogData));
-
             Hide(0.5f);
         }
 

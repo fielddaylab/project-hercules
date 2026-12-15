@@ -77,6 +77,7 @@ namespace Astro {
                 }
                 AstroGame.Events.Dispatch(GameEvents.TelescopeViewAssigned, EvtArgs.Box(logData));
             }
+
             ScriptUtility.Invoke("MovePlayerToMonitor");
 
             WavelengthToggleState wavelengthState = Find.State<WavelengthToggleState>();
