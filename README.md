@@ -1781,3 +1781,60 @@ Fires when the player toggles the camera-drift effect.
 
 > **Note:** the logging method exists in `Logging.cs` but is not yet registered with the game-event system, so it does not fire in the shipped game. Wired up by C4.
 
+
+## Game State
+
+A `game_state` snapshot is submitted alongside every event upload, so the data team can reconstruct a player's progress at any point in a session. The canonical schema defines 13 fields:
+
+| Parameter | Description |
+| --- | --- |
+| current_level | The level the player is currently on |
+| unlocked_tools | Names of the instruments the player has unlocked |
+| unlocked_wavelengths | Wavelength filters the player has unlocked (`Wavelengths` values) |
+| telescope_orientation | The telescope's orientation as a quaternion object with `x`, `y`, `z`, `w` fields |
+| locator_proximity_level | The locator's current proximity level toward the target view |
+| wavelength_setting | The wavelength filter currently selected for observation (`Wavelengths` value) |
+| magnitude_setting | The current magnitude display mode: `ABSOLUTE` or `APPARENT` |
+| id_points_needed | Identification points needed to complete the current challenge |
+| id_points_earned | Identification points the player has earned |
+| selected_star | The currently selected star as a [Star](#star) structure (empty when no star is selected) |
+| logic_puzzle | The currently active logic puzzle: its `puzzle_id`, `puzzle_info` (clues), `puzzle_contents` (rows), and `puzzle_properties` |
+| seconds_from_launch | Seconds elapsed since the game launched |
+| documents | The documents the player currently possesses |
+
+> **Known discrepancy (fixed by C2):** the current `Logging.cs` emits the pre-reconciliation key names `unlocked_filters`, `locator_proximity`, `wavelength_filter`, `magnitude_mode`, `points_needed`, and `points_earned`, and does not yet emit `seconds_from_launch` or `documents`. C2 renames the emitted keys to the canonical names above and adds the missing fields. The engine's `astro_known_gaps.json` declares this mismatch until then.
+
+## Structures
+
+<a name="star"/>
+
+### Star
+
+The `Star` structure, used as `star_data` in `click_select_star` and as `selected_star` in the game state:
+
+| Parameter | Description |
+| --- | --- |
+| star_id | The star's display name (`StarIDs` value) |
+| coordinates | Object with `right_ascension` and `declination` sub-objects holding the star's equatorial coordinates |
+| distance | The star's distance |
+| color | The star's color index |
+| temperature | The star's surface temperature |
+| visible_magnitude | The star's apparent magnitude through the visible filter |
+| blue_magnitude | The star's apparent magnitude through the blue filter |
+| infrared_magnitude | The star's apparent magnitude through the infrared filter |
+| absolute_magnitude | The star's absolute magnitude |
+| spectral_elements | Comma-separated string of the star's spectral element symbols (see `Elements`) |
+| is_highlighted | Whether the star is currently highlighted on the monitor |
+
+<a name="puzzlerow"/>
+
+### PuzzleRow
+
+A row of `puzzle_contents` data, used in the logic-puzzle events and in the game state's `logic_puzzle` object:
+
+| Parameter | Description |
+| --- | --- |
+| name | The row star's display name, when the name property is provided to the player |
+| coords | The row star's coordinates as a `"right ascension,\ndeclination"` string, when the coordinates property is provided |
+
+> The schema template also defines `value`, `is_filled`, `color`, and apparent/blue/infrared magnitude fields for player-filled puzzle cells; the current logger only emits the provided `name` and `coords` data above.
