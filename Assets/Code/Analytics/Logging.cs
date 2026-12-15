@@ -492,9 +492,9 @@ namespace Astro {
             m_Log.NewEvent("pause_game");
         }
         
-        //click_resume_game/
+        //unpause_game/
         private void LogClickResumeGame() {
-            m_Log.NewEvent("click_resume_game");
+            m_Log.NewEvent("unpause_game");
         }
         
         //cutscene_start/
