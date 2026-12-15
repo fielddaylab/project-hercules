@@ -470,6 +470,14 @@ namespace Astro {
             m_Log.SubmitEvent();
         }
        
+        //click_begin_level/
+        //* level_id
+        private void LogClickBeginLevel(int levelId) {
+            m_Log.BeginEvent("click_begin_level");
+            m_Log.EventParam("level_id", levelId);
+            m_Log.SubmitEvent();
+        }
+
         //access_level_unlocked/
         //* access_level
         private void LogAccessLevelUnlocked(int accessLevel) {

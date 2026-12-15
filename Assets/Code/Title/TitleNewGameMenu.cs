@@ -71,6 +71,8 @@ namespace Astro.Title {
         #endregion // OGD
 
         private void OnClickBegin() {
+            AstroGame.Events.Dispatch(GameEvents.ClickBeginLevel, Find.State<PlayerProgressState>().DayIndex);
+
             AstroGame.SaveBuffer.Clear();
             if (Game.IsDevBuild && DebugInput.IsDown(KeyCode.LeftShift)) {
                 SaveUtility.SetDebugFlag(true);
