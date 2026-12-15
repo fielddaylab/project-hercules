@@ -1349,10 +1349,22 @@ namespace Astro {
         //* document_id
         //* text_content
         private void LogClickViewDocument() {
-            m_Log.BeginEvent("new_document_received");
+            m_WorkingStringBuilder.Clear();
+
+            DocumentAsset asset = string.IsNullOrEmpty(m_LastKnownDocTitle) ? null : Find.NamedAsset<DocumentAsset>(m_LastKnownDocTitle);
+            if (asset != null) {
+                for (int i = 0; i < asset.TextFields.Length; i++) {
+                    if (i > 0) { m_WorkingStringBuilder.Append('\n'); }
+                    m_WorkingStringBuilder.Append(asset.TextFields[i]);
+                }
+            }
+
+            m_Log.BeginEvent("click_view_document");
             m_Log.EventParam("document_id", m_LastKnownDocTitle);
-            // m_Log.EventParam("text_content", doc.Contents);
+            m_Log.EventParam("text_content", m_WorkingStringBuilder.ToString());
             m_Log.SubmitEvent();
+
+            m_WorkingStringBuilder.Clear();
         }
 
 
