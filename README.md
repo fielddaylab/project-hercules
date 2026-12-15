@@ -1026,3 +1026,404 @@ Fires when a highlighted meteor area loses its highlight.
 | app_branch | Source-control branch the build was made from; omitted when unknown |
 | log_version | Client logging format version; currently `1` |
 
+
+<a name="ReferenceGuide"/>
+
+### Reference Guide
+
+1. [click_open_reference_guide](#click_open_reference_guide)
+2. [click_dismiss_reference_guide](#click_dismiss_reference_guide)
+3. [zoom_reference_guide](#zoom_reference_guide)
+4. [unzoom_reference_guide](#unzoom_reference_guide)
+5. [select_reference_guide_tab](#select_reference_guide_tab)
+6. [turn_reference_page](#turn_reference_page)
+
+<a name="click_open_reference_guide"/>
+
+#### click_open_reference_guide
+
+Fires when the player opens the reference guide.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| page_id | The reference-guide page displayed on open |
+
+<a name="click_dismiss_reference_guide"/>
+
+#### click_dismiss_reference_guide
+
+Fires when the player closes the reference guide.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| page_id | The reference-guide page displayed when closed |
+
+<a name="zoom_reference_guide"/>
+
+#### zoom_reference_guide
+
+Fires when the player zooms into a reference-guide page.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| page_id | The zoomed page |
+
+<a name="unzoom_reference_guide"/>
+
+#### unzoom_reference_guide
+
+Fires when the player zooms out of a reference-guide page.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| page_id | The unzoomed page |
+
+<a name="select_reference_guide_tab"/>
+
+#### select_reference_guide_tab
+
+Fires when the player selects a tab in the reference guide.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| tab_name | Name of the selected tab |
+| new_page_id | The page shown after the tab switch |
+
+<a name="turn_reference_page"/>
+
+#### turn_reference_page
+
+Fires when the player turns a reference-guide page.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| direction | `LEFT` or `RIGHT` |
+| new_page_id | The page shown after turning |
+
+
+<a name="LogicPuzzle"/>
+
+### Logic Puzzle
+
+1. [logic_puzzle_start](#logic_puzzle_start)
+2. [logic_puzzle_complete](#logic_puzzle_complete)
+3. [select_puzzle_cell](#select_puzzle_cell)
+4. [click_tool_load](#click_tool_load)
+5. [transfer_value_to_cell](#transfer_value_to_cell)
+6. [click_submit_puzzle](#click_submit_puzzle)
+7. [logic_puzzle_accepted](#logic_puzzle_accepted)
+8. [logic_puzzle_rejected](#logic_puzzle_rejected)
+
+<a name="logic_puzzle_start"/>
+
+#### logic_puzzle_start
+
+Fires when a logic puzzle is presented to the player.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| puzzle_info | List of objects, each with a `clue` field: the puzzle's clue texts |
+| puzzle_id | Identifier of the puzzle |
+| puzzle_contents | List of objects, each with a `row` field holding `name` and `coords`: the puzzle's provided row data (see [PuzzleRow](#puzzlerow)) |
+| puzzle_properties | List of `DataProperties` values the puzzle requires the player to determine |
+
+<a name="logic_puzzle_complete"/>
+
+#### logic_puzzle_complete
+
+Fires when the player completes a logic puzzle.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| puzzle_id | Identifier of the completed puzzle |
+
+<a name="select_puzzle_cell"/>
+
+#### select_puzzle_cell
+
+Fires when the player selects a cell in the logic puzzle.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| tool_name | The active instrument (`Instruments` value) |
+| star_id | The star currently in the selected cell slot, if any |
+| value | The value currently in the cell, if any |
+
+<a name="click_tool_load"/>
+
+#### click_tool_load
+
+Fires when the player loads a value from an instrument into the puzzle.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| tool_name | The instrument used (`Instruments` value) |
+| star_id | The star currently selected on the monitor |
+| value | The value loaded from the instrument |
+
+<a name="transfer_value_to_cell"/>
+
+#### transfer_value_to_cell
+
+Fires when a value is transferred from the selected star into a puzzle cell.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| tool_name | The instrument used (`Instruments` value) |
+| star_id | The star in the destination cell |
+| value | The transferred value |
+| source_star | The star the value was taken from |
+
+<a name="click_submit_puzzle"/>
+
+#### click_submit_puzzle
+
+Fires when the player submits a completed logic puzzle.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| puzzle_id | Identifier of the submitted puzzle |
+| puzzle_contents | List of objects, each with a `row` field holding `name` and `coords`: the puzzle state at submission |
+
+<a name="logic_puzzle_accepted"/>
+
+#### logic_puzzle_accepted
+
+Fires when a submitted logic puzzle is accepted as correct.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| puzzle_id | Identifier of the accepted puzzle |
+
+<a name="logic_puzzle_rejected"/>
+
+#### logic_puzzle_rejected
+
+Fires when a submitted logic puzzle is rejected.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| puzzle_id | Identifier of the rejected puzzle |
+| incorrect_stars | List of objects, each with a `star_id` field: the stars in the incorrect rows |
+| new_puzzle_contents | List of objects, each with a `row` field holding `name` and `coords`: the puzzle state after rejection |
+
+
+<a name="Decoder"/>
+
+### Decoder
+
+1. [set_decoder_letter](#set_decoder_letter)
+2. [submit_decoder_guess](#submit_decoder_guess)
+3. [decoder_guess_accepted](#decoder_guess_accepted)
+4. [decoder_guess_rejected](#decoder_guess_rejected)
+
+<a name="set_decoder_letter"/>
+
+#### set_decoder_letter
+
+Fires when the player sets a letter in the satellite decoder.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| index | Position of the letter in the sequence (0-4) |
+| letter | The letter set |
+| new_sequence | The full decoder sequence after the change |
+
+> **Note:** the logging method exists in `Logging.cs` but is not yet registered with the game-event system, so it does not fire in the shipped game. Wired up by C4.
+
+<a name="submit_decoder_guess"/>
+
+#### submit_decoder_guess
+
+Fires when the player submits a decoder sequence as a guess.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| sequence | The submitted five-letter sequence |
+
+> **Note:** the logging method exists in `Logging.cs` but is not yet registered with the game-event system, so it does not fire in the shipped game. Wired up by C4.
+
+<a name="decoder_guess_accepted"/>
+
+#### decoder_guess_accepted
+
+Fires when a submitted decoder guess is correct.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+
+> **Note:** the logging method exists in `Logging.cs` but is not yet registered with the game-event system, so it does not fire in the shipped game. Wired up by C4.
+
+<a name="decoder_guess_rejected"/>
+
+#### decoder_guess_rejected
+
+Fires when a submitted decoder guess is incorrect.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+
+> **Note:** the logging method exists in `Logging.cs` but is not yet registered with the game-event system, so it does not fire in the shipped game. Wired up by C4.
+
