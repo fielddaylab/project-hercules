@@ -478,9 +478,9 @@ namespace Astro {
             m_Log.SubmitEvent();
         }
 
-        //click_pause_game/
+        //pause_game/
         private void LogClickPauseGame() {
-            m_Log.NewEvent("click_pause_game");
+            m_Log.NewEvent("pause_game");
         }
         
         //click_resume_game/
