@@ -58,7 +58,7 @@ namespace Astro {
                 m_JsonBuilder.Item(instrument);
             }
             m_JsonBuilder.EndArray();
-            m_JsonBuilder.BeginArray("unlocked_filters");
+            m_JsonBuilder.BeginArray("unlocked_wavelengths");
             foreach (var filter in m_UnlockedFilters) { 
                 m_JsonBuilder.Item(filter);
             }
@@ -68,11 +68,11 @@ namespace Astro {
                 .Item(m_TelescopeOrientation.X)
                 .Item(m_TelescopeOrientation.Y)
                 .Item(m_TelescopeOrientation.Z);
-            m_JsonBuilder.Field("locator_proximity", m_LocatorProximity);
-            m_JsonBuilder.Field("wavelength_filter", EnumLookup.FirstWavelengthType(m_WavelengthFilter));
-            m_JsonBuilder.Field("magnitude_mode", m_MagnitudeModeIsAbsolute ? "ABSOLUTE" : "APPARENT");
-            m_JsonBuilder.Field("points_needed", m_PointsNeeded);
-            m_JsonBuilder.Field("points_earned", m_PointsEarned);
+            m_JsonBuilder.Field("locator_proximity_level", m_LocatorProximity);
+            m_JsonBuilder.Field("wavelength_setting", EnumLookup.FirstWavelengthType(m_WavelengthFilter));
+            m_JsonBuilder.Field("magnitude_setting", m_MagnitudeModeIsAbsolute ? "ABSOLUTE" : "APPARENT");
+            m_JsonBuilder.Field("id_points_needed", m_PointsNeeded);
+            m_JsonBuilder.Field("id_points_earned", m_PointsEarned);
             m_JsonBuilder.BeginObject("selected_star");
             m_SelectedStar.Append(m_JsonBuilder);
             m_JsonBuilder.EndObject();
@@ -1402,12 +1402,12 @@ namespace Astro {
         }
 
         //toggle_magnitude_mode:
-        //* new_mode : ABSOLUTE | RELATIVE
+        //* new_mode : ABSOLUTE | APPARENT
         private void LogToggleMagMode() {
             HistoricalDataState hds = Find.State<HistoricalDataState>();
 
             m_Log.BeginEvent("toggle_magnitude_mode");
-            m_Log.EventParam("new_mode", hds.SendingAbsMag ? "ABSOLUTE" : "RELATIVE");
+            m_Log.EventParam("new_mode", hds.SendingAbsMag ? "ABSOLUTE" : "APPARENT");
             m_Log.SubmitEvent();
 
             UpdateMagnitudeMode(hds.SendingAbsMag);
@@ -1510,7 +1510,7 @@ namespace Astro {
 
     public enum MagnitudeMode {
         /// Be sure to update EnumLookup if this is updated!
-        ABSOLUTE, RELATIVE
+        ABSOLUTE, APPARENT
     }
 
     #endregion // Data Enums
@@ -1524,7 +1524,7 @@ namespace Astro {
             "PHOTOMETER", "COLOR_METER", "TEMPERATURE_METER", "SPECTROMETER", "PARALLAX", "DECODER", "COORDINATES", "NONE"
         };
         public static readonly string[] MagnitudeMode = new string[] {
-            "ABSOLUTE", "RELATIVE"
+            "ABSOLUTE", "APPARENT"
         };
         public static readonly string[] ClassificationType = new string[] {
             "BRIGHTNESS", "SPECTRAL_TYPE", "ELEMENTS", "HISTORICAL", "SPECTRAL_TYPE_DWARF", "LUMINOSITY"
