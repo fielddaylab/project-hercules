@@ -523,3 +523,506 @@ Fires when a displayed hint is hidden from the player.
 | log_version | Client logging format version; currently `1` |
 | hint_id | Identifier of the hidden hint |
 
+
+<a name="TelescopeObservation"/>
+
+### Telescope & Observation
+
+1. [turn_telescope](#turn_telescope)
+2. [telescope_view_assigned](#telescope_view_assigned)
+3. [telescope_stencil_displayed](#telescope_stencil_displayed)
+4. [found_telescope_view](#found_telescope_view)
+5. [locator_closer](#locator_closer)
+6. [locator_further](#locator_further)
+7. [select_wavelength_mode](#select_wavelength_mode)
+8. [toggle_magnitude_mode](#toggle_magnitude_mode)
+
+<a name="turn_telescope"/>
+
+#### turn_telescope
+
+Fires when the player turns the telescope.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| direction | Direction the telescope was turned |
+| new_orientation | The telescope's orientation quaternion at the moment of the event, as an object with `x`, `y`, `z`, `w` fields |
+
+<a name="telescope_view_assigned"/>
+
+#### telescope_view_assigned
+
+Fires when the game assigns a target telescope view (a constellation to find).
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| constellation_id | The target constellation (`Constellations` value) |
+| goal_orientation | The orientation the telescope must reach, as a stringified `Vector3` |
+
+<a name="telescope_stencil_displayed"/>
+
+#### telescope_stencil_displayed
+
+Fires when the constellation stencil overlay is displayed in the telescope view.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| constellation_id | The constellation shown by the stencil (`Constellations` value) |
+| constellation | List of objects, each with a `star_id` field: the stars of the constellation |
+| connected_stars | List of objects, each with a `pair` field holding `edgeA` and `edgeB` star IDs: the lines drawn between constellation stars |
+
+<a name="found_telescope_view"/>
+
+#### found_telescope_view
+
+Fires when the player successfully aligns the telescope with a constellation view.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| constellation_id | The constellation found (`Constellations` value) |
+| constellation | List of objects, each with a `star_id` field: the stars of the found constellation |
+
+<a name="locator_closer"/>
+
+#### locator_closer
+
+Fires when the locator moves the player closer to the target view.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| new_proximity | The new proximity level after moving closer |
+
+<a name="locator_further"/>
+
+#### locator_further
+
+Fires when the locator moves the player further from the target view.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| new_proximity | The new proximity level after moving further |
+
+<a name="select_wavelength_mode"/>
+
+#### select_wavelength_mode
+
+Fires when the player switches the observation wavelength filter.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+
+> **Not yet emitting.** Filter switches update the `wavelength_setting` game-state field but no event is logged yet. Implemented by C4.
+
+<a name="toggle_magnitude_mode"/>
+
+#### toggle_magnitude_mode
+
+Fires when the player toggles between absolute and apparent magnitude display.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| new_mode | The new magnitude mode: `ABSOLUTE` or `APPARENT` |
+
+> **Known defect (fixed by C2):** the correct values are `ABSOLUTE` and `APPARENT`, matching the game's own `ApparentMagnitude`/`AbsoluteMagnitude` convention (David + Luke, 2026-12-15), but `Logging.cs` line 1410 currently emits `RELATIVE` instead of `APPARENT`.
+
+
+<a name="StarsIdentification"/>
+
+### Stars & Identification
+
+1. [star_assigned](#star_assigned)
+2. [star_highlighted](#star_highlighted)
+3. [star_unhighlighted](#star_unhighlighted)
+4. [hover_star](#hover_star)
+5. [click_select_star](#click_select_star)
+6. [constellation_identification_assigned](#constellation_identification_assigned)
+7. [select_classification](#select_classification)
+8. [toggle_spectral_element](#toggle_spectral_element)
+9. [click_submit_star_identification](#click_submit_star_identification)
+10. [star_identification_accepted](#star_identification_accepted)
+11. [star_identification_rejected](#star_identification_rejected)
+12. [points_needed_displayed](#points_needed_displayed)
+
+<a name="star_assigned"/>
+
+#### star_assigned
+
+Fires when a specific star is designated as the current identification target.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| star_id | Identifier of the assigned star (`StarIDs` value) |
+
+> **Not yet emitting.** The logging method exists in `Logging.cs` but is commented out, along with its event registration. Implemented by C4.
+
+<a name="star_highlighted"/>
+
+#### star_highlighted
+
+Fires when a star becomes highlighted on the monitor.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| star_id | Identifier of the highlighted star (`StarIDs` value) |
+
+> **Not yet emitting.** The logging method exists in `Logging.cs` but is commented out, along with its event registration. Implemented by C4.
+
+<a name="star_unhighlighted"/>
+
+#### star_unhighlighted
+
+Fires when a highlighted star loses its highlight on the monitor.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| star_id | Identifier of the unhighlighted star (`StarIDs` value) |
+
+> **Not yet emitting.** The logging method exists in `Logging.cs` but is commented out, along with its event registration. Implemented by C4.
+
+<a name="hover_star"/>
+
+#### hover_star
+
+Fires when the player hovers the cursor over a star on the monitor.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| star_id | Identifier of the hovered star (`StarIDs` value) |
+
+<a name="click_select_star"/>
+
+#### click_select_star
+
+Fires when the player clicks a star on the monitor to select it.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| star_data | The selected star as a [Star](#star) structure |
+| known_data | List of objects, each with a `star_known_datum` field holding `identification_type` and `category`: classifications of this star the player has already established |
+
+<a name="constellation_identification_assigned"/>
+
+#### constellation_identification_assigned
+
+Fires when the game assigns a star-identification challenge for a constellation view.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| constellation_id | The constellation being identified (`Constellations` value) |
+| constellation | List of objects, each with a `star_id` field: the stars of the constellation |
+| points_needed | Number of identification points needed to complete the challenge |
+| identification_type | The accepted identification method (`Categories` value) |
+
+<a name="select_classification"/>
+
+#### select_classification
+
+Fires when the player selects a classification for a star.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| category | The identification category selected (`Categories` value) |
+| classification | The selected classification label (or element symbols for spectral selections) |
+
+<a name="toggle_spectral_element"/>
+
+#### toggle_spectral_element
+
+Fires when the player toggles a spectral element on or off in the spectrograph selection.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| toggle | `ON` or `OFF` |
+| new_spectral_selection | The updated selection: a list of objects with a `Material` field (see `Elements`) |
+
+<a name="click_submit_star_identification"/>
+
+#### click_submit_star_identification
+
+Fires when the player submits a star identification for review.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| star_id | The submitted star's display name |
+| category | The identification category submitted (`Categories` value) |
+| classification | The submitted classification: a label string, or an element list for spectral submissions |
+
+<a name="star_identification_accepted"/>
+
+#### star_identification_accepted
+
+Fires when a submitted star identification is accepted.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| star_id | The accepted star's display name |
+| category | The accepted identification category (`Categories` value) |
+| earned_point | Whether the submission earned an identification point |
+
+<a name="star_identification_rejected"/>
+
+#### star_identification_rejected
+
+Fires when a submitted star identification is rejected (duplicate, incorrect, or invalid).
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| star_id | The rejected star's display name |
+| category | The rejected identification category (`Categories` value) |
+| classification | The rejected classification as submitted |
+| correct_classification | The correct classification for that category |
+
+<a name="points_needed_displayed"/>
+
+#### points_needed_displayed
+
+Fires when the identification-points indicator is displayed after a points update.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+| points_needed | Total identification points needed |
+| points_earned | Identification points the player has earned so far |
+
+
+<a name="MeteorAreas"/>
+
+### Meteor Areas
+
+1. [meteor_area_assigned](#meteor_area_assigned)
+2. [meteor_area_highlighted](#meteor_area_highlighted)
+3. [meteor_area_unhighlighted](#meteor_area_unhighlighted)
+
+<a name="meteor_area_assigned"/>
+
+#### meteor_area_assigned
+
+Fires when a meteor area is assigned as the active observation target.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+
+<a name="meteor_area_highlighted"/>
+
+#### meteor_area_highlighted
+
+Fires when a meteor area becomes highlighted.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+
+<a name="meteor_area_unhighlighted"/>
+
+#### meteor_area_unhighlighted
+
+Fires when a highlighted meteor area loses its highlight.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of this event within the session, assigned by the logger and increasing from 0 |
+| client_time | UTC timestamp of when the event fired |
+| client_offset | Local UTC offset (e.g. `-06:00`) at the time the event fired |
+| user_id | Player user code assigned at session start; sent with the event upload and omitted if none is set yet |
+| session_id | Unique identifier of this play session |
+| app_id | Application identifier for Project Hercules (`ASTRO`) |
+| app_version | Version of the game build that emitted the event |
+| app_branch | Source-control branch the build was made from; omitted when unknown |
+| log_version | Client logging format version; currently `1` |
+
