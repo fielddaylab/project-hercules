@@ -65,6 +65,8 @@ namespace Astro.Title {
 
             var progressState = Find.State<PlayerProgressState>();
 
+            AstroGame.Events.Dispatch(GameEvents.ClickBeginLevel, progressState.DayIndex);
+
             Find.State<ViewState>().ActiveNode.BackLink = null;
 
             MenuFade.Hide();
