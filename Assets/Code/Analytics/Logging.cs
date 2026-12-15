@@ -47,6 +47,8 @@ namespace Astro {
         private int m_PointsEarned;
         private StarLogData m_SelectedStar;
         private PuzzleAsset m_LogicPuzzle = default;
+        // document_ids of every document the player has received (new_document_received), in receive order
+        private readonly List<string> m_ReceivedDocuments = new List<string>();
 
 
         private void SubmitGameState() {
@@ -79,6 +81,13 @@ namespace Astro {
             m_JsonBuilder.BeginObject("logic_puzzle");
             AppendLogicPuzzle(m_JsonBuilder);
             m_JsonBuilder.EndObject();
+            m_JsonBuilder.BeginArray("documents");
+            foreach (var document in m_ReceivedDocuments) {
+                m_JsonBuilder.Item(document);
+            }
+            m_JsonBuilder.EndArray();
+            // seconds elapsed since app launch; whole seconds, realtime (not scaled by timeScale)
+            m_JsonBuilder.Field("seconds_from_launch", (int)Time.realtimeSinceStartup);
 
             m_Log.GameState(m_JsonBuilder.End());
         }
@@ -1305,6 +1314,11 @@ namespace Astro {
             m_Log.EventParam("document_id", m_LastKnownDocTitle);
             // m_Log.EventParam("text_content", doc.Contents);
             m_Log.SubmitEvent();
+
+            if (m_LastKnownDocTitle != default && !m_ReceivedDocuments.Contains(m_LastKnownDocTitle)) {
+                m_ReceivedDocuments.Add(m_LastKnownDocTitle);
+                SubmitGameState();
+            }
         }
 
         //click_document_flip
