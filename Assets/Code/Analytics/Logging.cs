@@ -322,6 +322,7 @@ namespace Astro {
                 .Register<StringPair>(GameEvents.PlacePostit, LogPlacePostit)
                 .Register(GameEvents.PostitMatchAccepted, LogPostitMatchAccepted)
                 .Register(GameEvents.PostitMatchRejected, LogPostitMatchRejected)
+                .Register<CelestialObjectVisMask>(GameEvents.MonitorSwitchedFilter, LogSelectWavelengthMode)
                 .Register(GameEvents.ToggleMagMode, LogToggleMagMode)
                 .Register(GameEvents.SwitchPlayerView, LogSwitchPlayerView)
                 ;
@@ -1428,6 +1429,14 @@ namespace Astro {
             m_Log.EventParam("postit_id", m_LastKnownMovedDoc);
             m_Log.EventParam("target_id", m_LastKnownPostitTargetPair.FirstStr);
             m_Log.EventParam("correct_target", m_LastKnownPostitTargetPair.SecondStr);
+            m_Log.SubmitEvent();
+        }
+
+        //select_wavelength_mode:
+        //* new_mode : VISIBLE | BLUE | INFRARED
+        private void LogSelectWavelengthMode(CelestialObjectVisMask newMode) {
+            m_Log.BeginEvent("select_wavelength_mode");
+            m_Log.EventParam("new_mode", EnumLookup.FirstWavelengthType(newMode));
             m_Log.SubmitEvent();
         }
 
