@@ -53,6 +53,8 @@ public static class GameEvents {
     public static readonly StringHash32 TitleContinueGameClicked = "title-continue-game-clicked";
     public static readonly StringHash32 TitleOptionsClicked = "title-options-game-clicked";
     public static readonly StringHash32 GameStart = "game-start"; // bool fromResume
+    public static readonly StringHash32 ClickBeginLevel = "click-begin-level"; // int levelId
+    public static readonly StringHash32 AccessLevelUnlocked = "access-level-unlocked"; // int accessLevel
     public static readonly StringHash32 LevelStart = "level-start"; // int levelNum
     public static readonly StringHash32 LevelEnd = "level-end"; // int levelNum
     public static readonly StringHash32 ClickPauseGame = "click-pause-game";

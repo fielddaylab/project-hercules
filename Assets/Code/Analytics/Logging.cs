@@ -265,6 +265,8 @@ namespace Astro {
                 .Register(GameEvents.TitleContinueGameClicked, LogClickContinueGame)
                 .Register(GameEvents.TitleOptionsClicked, LogClickOptionsMenu)
                 .Register<bool>(GameEvents.GameStart, LogGameStart)
+                .Register<int>(GameEvents.ClickBeginLevel, LogClickBeginLevel)
+                .Register<int>(GameEvents.AccessLevelUnlocked, LogAccessLevelUnlocked)
                 .Register<int>(GameEvents.LevelStart, LogLevelStart)
                 .Register<int>(GameEvents.LevelEnd, LogLevelEnd)
                 .Register(GameEvents.ClickPauseGame, LogClickPauseGame)
@@ -468,6 +470,14 @@ namespace Astro {
             m_Log.SubmitEvent();
         }
        
+        //access_level_unlocked/
+        //* access_level
+        private void LogAccessLevelUnlocked(int accessLevel) {
+            m_Log.BeginEvent("access_level_unlocked");
+            m_Log.EventParam("access_level", accessLevel);
+            m_Log.SubmitEvent();
+        }
+
         //level_start/
         //* level_number
         private void LogLevelStart(int levelNum) {

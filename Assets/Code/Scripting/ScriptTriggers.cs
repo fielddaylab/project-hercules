@@ -90,6 +90,9 @@ namespace Astro {
             Game.Events.Dispatch(GameEvents.BeforeNextDayLoad);
 
             state.DayIndex += 1;
+
+            AstroGame.Events.Dispatch(GameEvents.AccessLevelUnlocked, state.DayIndex);
+
             DayConfigAsset day = Find.NamedAsset<DayConfigAsset>(story.Days[state.DayIndex]);
 #if DEVELOPMENT
             Log.Msg("[ScriptTriggers > LoadNextDay] Loading day '{0}'", day.name);
