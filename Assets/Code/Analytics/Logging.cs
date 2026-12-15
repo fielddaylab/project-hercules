@@ -1314,7 +1314,6 @@ namespace Astro {
             m_Log.EventParam("document_id", m_LastKnownDocTitle);
             // m_Log.EventParam("text_content", doc.Contents);
             m_Log.SubmitEvent();
-
             if (m_LastKnownDocTitle != default && !m_ReceivedDocuments.Contains(m_LastKnownDocTitle)) {
                 m_ReceivedDocuments.Add(m_LastKnownDocTitle);
                 SubmitGameState();
