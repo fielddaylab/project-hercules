@@ -1838,3 +1838,71 @@ A row of `puzzle_contents` data, used in the logic-puzzle events and in the game
 | coords | The row star's coordinates as a `"right ascension,\ndeclination"` string, when the coordinates property is provided |
 
 > The schema template also defines `value`, `is_filled`, `color`, and apparent/blue/infrared magnitude fields for player-filled puzzle cells; the current logger only emits the provided `name` and `coords` data above.
+
+## Enums
+
+The following enumerations define the allowed values for the schema's identifier and mode fields.
+
+<a name="starcategories"/>
+
+#### StarIDs
+
+The display name of a `CelestialAsset` found in `Assets/_Assets/Data/Sky/Stars`, plus the reserved pseudo-id `METEOR_AREA` for meteor-area objects. Current star values:
+
+`2MASS0415`, `2MASS1237`, `2MASSJ0355`, `Acamar`, `Achernar`, `Adhafera`, `Ain`, `Alcyone`, `Aldebaran`, `Aldhibah`, `Algieba`, `Algol`, `Alioth`, `Alkaid`, `Almach`, `Alnilam`, `Alphard`, `Alpheratz`, `Altais`, `Altinak`, `Athebyne`, `Atik`, `Atlas`, `Azha`, `Beemim`, `Bellatrix`, `Betelgeuse`, `Chamukuy`, `Chertan`, `Chi Draconis`, `Chi Eridani`, `Chi Herculis`, `Cursa`, `DENIS0255`, `Delta Andromedae`, `Delta Persei`, `Denebola`, `Dubhe`, `Electra`, `Elnath`, `Eltanin`, `Epsilon Draconis`, `Epsilon Herculis`, `Epsilon Hydrae`, `Epsilon Persei`, `Eta Herculis`, `Gamma Herculis`, `Gamma Hydrae`, `Gamma Persei`, `Hatsya`, `Hyadum`, `Iota Draconis`, `Iota Herculis`, `Kappa Andromedae`, `Kornephoros`, `Lambda Draconis`, `Megrez`, `Menkib`, `Merak`, `Mintaka`, `Mirach`, `Mirfak`, `Mizar`, `Mu Andromedae`, `Mu Herculis`, `Muscida`, `Nu Draconis`, `Nu Eridani`, `Nu Hydrae`, `Omicron Tauri`, `Phecda`, `Phi Andromedae`, `Phi Eridani`, `Pi Andromedae`, `Pi Herculis`, `Pi Hydrae`, `Polaris`, `Ran`, `Rana`, `Ras Elased`, `Rasalgethi`, `Rastaban`, `Regulus`, `Rho Persei`, `Rigel`, `Sadr al Tauri`, `Saiph`, `Sarin`, `Sarir`, `Sceptrum`, `Shimu`, `Ta Tsun`, `Tabit`, `Talitha`, `Tania Australis`, `Tau Herculis`, `Tau4 Eridani`, `Theemin`, `Theta Draconis`, `Theta Herculis`, `Theta Hydrae`, `Thuban`, `Tianguan`, `Tiede 1`, `Upsilon Eridani`, `WISE0146`, `WISE0410`, `WISE1841`, `Xi Draconis`, `Xi Hydrae`, `Zaurak`, `Zeta Herculis`, `Zeta Hydrae`, `Zeta Persei`, `Zosma`
+
+#### Wavelengths
+
+`VISIBLE`, `BLUE`, `INFRARED`
+
+#### Elements
+
+Spectral elements, emitted as their chemical symbols: `H` (Hydrogen), `He` (Helium), `C` (Carbon), `Fe` (Iron), `Ca` (Calcium), `Na` (Sodium), `Mg` (Magnesium), `O` (Oxygen), `Ti` (Titanium), `Li` (Lithium)
+
+#### Categories
+
+Identification categories: `BRIGHTNESS`, `SPECTRAL_TYPE`, `ELEMENTS`, `HISTORICAL`, `SPECTRAL_TYPE_DWARF`, `LUMINOSITY` (the logger falls back to `NONE` when no category matches)
+
+#### MagnitudeSettings
+
+`ABSOLUTE`, `APPARENT`
+
+> **Known defect (fixed by C2):** `Logging.cs` line 1410 currently emits `RELATIVE` instead of `APPARENT` when magnitude mode is apparent. `ABSOLUTE` and `APPARENT` are correct (David + Luke, 2026-12-15).
+
+#### DocumentIDs
+
+Identifiers of the documents in `Assets/_Assets/Data/Documents` (emitted as the document's title):
+
+`1833`, `AnnoyingRadio`, `CMEDrawing`, `CouplePhoto`, `Cutoff`, `DadUrsaPostcard`, `Day1Cal`, `Day2Cal`, `Day2DadIcecubePostcard`, `Day2DocumentPuzzle`, `Day2Martha`, `Day2Question`, `Day2Question2`, `Day3Cal`, `Day3Dad`, `Day3DocumentPuzzle`, `Day3ElijahPostcard`, `Day3Question`, `Day4Cal`, `Day4DocumentPuzzle`, `Day4ElijahPostcard`, `Day4Letter`, `Day4Question`, `Day5Cal`, `Day5DocumentPuzzle`, `Day5Letter`, `Day5Postcard`, `Day5Question`, `Day6Astrid`, `DontPanic`, `ElijahHike`, `ElijahIntro`, `HerculesPostcard`, `Level1`, `Level2`, `Level4`, `MarthaGuilt`, `MiniLabors`, `NewspaperLetter`, `Panic`, `Puppet`, `RadioMonitor`, `RecoveryBoardLetter`, `Satellite`, `Seriously`
+
+#### PostItIDs
+
+Identifiers of the post-it documents that can be moved on the document board. These are drawn from the `DocumentIDs` set (the postcard documents):
+
+`DadUrsaPostcard`, `Day2DadIcecubePostcard`, `Day3ElijahPostcard`, `Day4ElijahPostcard`, `Day5Postcard`, `HerculesPostcard`
+
+#### Constellations
+
+`URSA_MAJOR`, `ANDROMEDA`, `DRACO`, `ERIDANUS`, `HERCULES`, `HYDRA`, `LEO`, `ORION`, `PERSEUS`, `TAURUS`
+
+#### Instruments
+
+`PHOTOMETER`, `COLOR_METER`, `TEMPERATURE_METER`, `SPECTROMETER`, `PARALLAX`, `DECODER`, `COORDINATES`, `NONE`
+
+#### DataProperties
+
+Data types a puzzle or instrument can expose: `NAME`, `COORDINATES`, `COLOR`, `APPARENT_MAGNITUDE`, `ABSOLUTE_MAGNITUDE`, `MATERIAL_SPECTRUM`, `TEMPERATURE`, `DISTANCE`, `HISTORICAL_COORDINATES`, `HISTORICAL_APPARENT_MAGNITUDE`, `BLUE_MAGNITUDE`, `INFRARED_MAGNITUDE`, `HISTORICAL_COLOR`, `COLOR_INDEX`
+
+#### AudioBuses
+
+`MASTER`, `VOICE`, `MUSIC`, `SFX`
+
+#### DocumentSides
+
+`FRONT`, `BACK` (used by `click_document_flip`'s `to_side`)
+
+#### ToggleStates
+
+`ON`, `OFF` (used by `toggle_spectral_element`'s `toggle`, and by `toggle_fullscreen` / `toggle_camera_drift`'s `toggled`)
+
+Additional small value sets are documented inline with their events: page-turn directions `LEFT` / `RIGHT` (`turn_reference_page`) and the post-it target `BOARD` (`place_post_it`, `post_it_match_rejected`).
