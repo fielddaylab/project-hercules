@@ -1613,3 +1613,60 @@ Fires when the player toggles camera drift.
 | toggled | ON or OFF |
 
 
+## Game State
+
+<a name="GameState"/>
+
+Every event uploaded to the OGD service is accompanied by the player's current game state, so that analysts always have the context in which an event occurred. The state is built in `SubmitGameState` in `Assets/Code/Analytics/Logging.cs`. The table below documents the canonical game state fields; where the client currently emits a different field name, that is noted.
+
+| Parameter | Description |
+| --- | --- |
+| current_level | Integer; the level the player is currently on |
+| unlocked_tools | List of strings; names of the instruments and tools the player has unlocked |
+| unlocked_wavelengths | List of strings; the wavelength filters the player has unlocked (currently emitted as `unlocked_filters`) |
+| telescope_orientation | Array of four floats `[w, x, y, z]`; the telescope's rotation quaternion |
+| locator_proximity_level | Integer; the current locator proximity level (currently emitted as `locator_proximity`) |
+| wavelength_setting | String; the wavelength filter currently selected on the monitor: `VISIBLE`, `BLUE`, or `INFRARED` (currently emitted as `wavelength_filter`) |
+| magnitude_setting | String; the current magnitude display mode, `ABSOLUTE` or `APPARENT` (currently emitted as `magnitude_mode`) |
+| id_points_needed | Integer; the points required to complete the current star identification (currently emitted as `points_needed`) |
+| id_points_earned | Integer; the points earned so far on the current star identification (currently emitted as `points_earned`) |
+| selected_star | Object; the star the player currently has selected, or null; see the [Star](#Star) structure below |
+| logic_puzzle | Object; the logic puzzle currently in progress, with its clues, id, contents, and required properties |
+| seconds_from_launch | Integer; the number of seconds since the game launched. **Not yet emitted** by the client |
+| documents | Object; the state of the player's received documents and post-its. **Not yet emitted** by the client |
+
+## Structures
+
+Some event and game state parameters are composite objects. The two shared structures are documented here.
+
+<a name="Star"/>
+
+#### Star
+
+The full record of a star, submitted as `star_data` in `click_select_star` and as `selected_star` in the game state.
+
+| Parameter | Description |
+| --- | --- |
+| star_id | The star's display name |
+| coordinates | Object; the star's equatorial coordinates: `right_ascension` (`hours`, `minutes`, `seconds`) and `declination` (`degrees`, `minutes`, `seconds`) |
+| distance | Number; the star's distance |
+| color | Number; the star's color index |
+| temperature | Integer; the star's surface temperature |
+| visible_magnitude | Number; the star's apparent magnitude in visible light |
+| blue_magnitude | Number; the star's apparent magnitude in blue light |
+| infrared_magnitude | Number; the star's apparent magnitude in infrared light |
+| absolute_magnitude | Number; the star's absolute magnitude |
+| spectral_elements | String; the symbols of the star's spectral elements |
+| is_highlighted | Boolean; whether the star is currently highlighted |
+
+<a name="PuzzleRow"/>
+
+#### PuzzleRow
+
+A row of a logic puzzle's pre-filled contents, submitted in `puzzle_contents` for `logic_puzzle_start`, `click_submit_puzzle`, and `logic_puzzle_rejected`, and in the game state's `logic_puzzle`.
+
+| Parameter | Description |
+| --- | --- |
+| name | String; the star's display name (present only when the row provides its name) |
+| coords | String; the star's right ascension and declination (present only when the row provides its coordinates) |
+
