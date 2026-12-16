@@ -1635,6 +1635,8 @@ Every event uploaded to the OGD service is accompanied by the player's current g
 | seconds_from_launch | Integer; the number of seconds since the game launched. **Not yet emitted** by the client |
 | documents | Object; the state of the player's received documents and post-its. **Not yet emitted** by the client |
 
+<a name="Structures"/>
+
 ## Structures
 
 Some event and game state parameters are composite objects. The two shared structures are documented here.
