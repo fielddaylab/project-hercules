@@ -14,7 +14,7 @@ Learn more at (link soon)
 
 Project Hercules logs player gameplay through the Open Game Data (OGD) logging pipeline. The `Logging` component (`Assets/Code/Analytics/Logging.cs`) hooks the game's event system into `OGDLog`, which writes each event as a JSON record, attaches a shared `game_state` snapshot, and uploads batches to the OGD logger endpoint (mirrored to Firebase when configured).
 
-Every event record carries a fixed set of common fields in its body: `event_name` (the event name documented in each entry below), `event_sequence_index`, `client_time`, and `client_offset`. The surrounding upload carries the session and application context — `user_id`, `session_id`, `app_id`, `app_version`, `app_branch`, and `log_version` — which the logger joins onto every event. Each event's parameter table below lists these shared fields first, followed by the event-specific parameters.
+Every event record carries a fixed set of common fields in its body: `event_name` (the event name documented in each entry below), `event_sequence_index`, `client_time`, and `client_offset`. The surrounding upload carries the session and application context — `user_id`, `session_id`, `app_id`, `app_version`, `app_branch`, and `log_version` — which the logger joins onto every event. Those shared fields are documented once under [Common Event Fields](#CommonEventFields); each event's table below lists only that event's own parameters.
 
 ### Change Log
 
