@@ -45,3 +45,444 @@ All events share a common set of fields, supplied by the OGD client itself rathe
 12. [Settings](#Settings)
 
 In addition, [Game State](#GameState), [Structures](#Structures), and [Enums](#Enums) are documented after the event categories.
+<a name="SessionAndMenu"/>
+
+### Session & Menu
+
+1. [session_start](#session_start)
+2. [game_start](#game_start)
+3. [click_new_game](#click_new_game)
+4. [click_resume_game](#click_resume_game)
+5. [click_options_menu](#click_options_menu)
+6. [click_free_play](#click_free_play)
+7. [click_begin_level](#click_begin_level)
+8. [pause_game](#pause_game)
+9. [unpause_game](#unpause_game)
+10. [switch_player_view](#switch_player_view)
+
+<a name="session_start"/>
+
+#### session_start
+
+Fires once per session, when the analytics user code is assigned and the OGD session begins as the title screen starts the game.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+
+
+<a name="game_start"/>
+
+#### game_start
+
+Fires when gameplay begins, after the player starts or resumes a game.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| from_resume | Boolean; whether the game was resumed from an existing save |
+
+
+<a name="click_new_game"/>
+
+#### click_new_game
+
+Fires when the player clicks New Game on the title screen.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+
+
+<a name="click_resume_game"/>
+
+#### click_resume_game
+
+Fires when the player resumes a saved game from the title screen's Continue button.
+
+**Known defect:** the pause-menu resume handler (LogClickResumeGame) also emits click_resume_game today, so the two events are not yet distinguishable. The intended distinct name for the pause-menu event is unpause_game (fixed by C3).
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+
+
+<a name="click_options_menu"/>
+
+#### click_options_menu
+
+Fires when the player opens the options menu.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+
+
+<a name="click_free_play"/>
+
+#### click_free_play
+
+Fires when the player enters Free Play mode.
+
+**Not yet emitting.** The logging handler is commented out in `Assets/Code/Analytics/Logging.cs`; C4 implements it.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+
+
+<a name="click_begin_level"/>
+
+#### click_begin_level
+
+Fires when the player begins a level.
+
+**Not yet emitting.** No handler is registered for this event in `Assets/Code/Analytics/Logging.cs` yet.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+
+
+<a name="pause_game"/>
+
+#### pause_game
+
+Fires when the player pauses the game.
+
+**Note:** LogClickPauseGame in Assets/Code/Analytics/Logging.cs currently emits this event as click_pause_game; the canonical name is pause_game.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+
+
+<a name="unpause_game"/>
+
+#### unpause_game
+
+Fires when the player resumes the game from the pause menu.
+
+**Known defect:** currently emitted as click_resume_game by LogClickResumeGame, colliding with the title-screen Continue event. C3 renames it to unpause_game.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+
+
+<a name="switch_player_view"/>
+
+#### switch_player_view
+
+Fires when the player switches to a different camera view.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| view_id | Name of the view node the player switched to (upper-case) |
+
+
+<a name="Progression"/>
+
+### Progression
+
+1. [level_start](#level_start)
+2. [level_complete](#level_complete)
+3. [access_level_unlocked](#access_level_unlocked)
+4. [tool_unlocked](#tool_unlocked)
+5. [wavelength_filter_unlocked](#wavelength_filter_unlocked)
+
+<a name="level_start"/>
+
+#### level_start
+
+Fires when a level begins.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| level_number | Integer; the level that started |
+
+
+<a name="level_complete"/>
+
+#### level_complete
+
+Fires when a level is completed.
+
+**Note:** LogLevelEnd in Assets/Code/Analytics/Logging.cs currently emits this event as level_end; the canonical name is level_complete.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| level_number | Integer; the level that was completed |
+
+
+<a name="access_level_unlocked"/>
+
+#### access_level_unlocked
+
+Fires when access to a new level is unlocked.
+
+**Not yet emitting.** No handler is registered for this event in `Assets/Code/Analytics/Logging.cs` yet.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+
+
+<a name="tool_unlocked"/>
+
+#### tool_unlocked
+
+Fires when the player unlocks a new instrument or tool.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| tool_name | Name of the unlocked tool |
+
+
+<a name="wavelength_filter_unlocked"/>
+
+#### wavelength_filter_unlocked
+
+Fires when the player unlocks a new wavelength filter.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| wavelength_type | The unlocked filter: VISIBLE, BLUE, or INFRARED |
+
+
+<a name="NarrativeAndDialog"/>
+
+### Narrative & Dialog
+
+1. [cutscene_start](#cutscene_start)
+2. [cutscene_end](#cutscene_end)
+3. [dialog_audio_start](#dialog_audio_start)
+4. [dialog_audio_end](#dialog_audio_end)
+5. [dialog_text_displayed](#dialog_text_displayed)
+6. [click_skip_dialog_line](#click_skip_dialog_line)
+7. [hint_displayed](#hint_displayed)
+8. [hint_hidden](#hint_hidden)
+
+<a name="cutscene_start"/>
+
+#### cutscene_start
+
+Fires when a cutscene begins.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| cutscene_id | Identifier of the cutscene that started |
+
+
+<a name="cutscene_end"/>
+
+#### cutscene_end
+
+Fires when a cutscene ends.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| cutscene_id | Identifier of the cutscene that ended |
+
+
+<a name="dialog_audio_start"/>
+
+#### dialog_audio_start
+
+Fires when a line of voiced dialogue begins playing.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| line_id | Identifier of the dialogue line |
+| script_content | The text of the dialogue line |
+| speaker_id | Identifier of the character speaking |
+
+
+<a name="dialog_audio_end"/>
+
+#### dialog_audio_end
+
+Fires when a line of voiced dialogue finishes playing.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| line_id | Identifier of the dialogue line |
+| speaker_id | Identifier of the character who spoke |
+
+
+<a name="dialog_text_displayed"/>
+
+#### dialog_text_displayed
+
+Fires when a line of dialogue text is displayed.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| line_id | Identifier of the dialogue line |
+| script_content | The text of the dialogue line |
+| speaker_id | Identifier of the character speaking |
+
+
+<a name="click_skip_dialog_line"/>
+
+#### click_skip_dialog_line
+
+Fires when the player skips a line of dialogue.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| line_id | Identifier of the skipped dialogue line |
+| speaker_id | Identifier of the character who spoke |
+
+
+<a name="hint_displayed"/>
+
+#### hint_displayed
+
+Fires when a hint is shown to the player.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| hint_id | Identifier of the displayed hint |
+| text_content | The text of the hint |
+
+
+<a name="hint_hidden"/>
+
+#### hint_hidden
+
+Fires when a displayed hint is hidden.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| hint_id | Identifier of the hidden hint |
+
+
