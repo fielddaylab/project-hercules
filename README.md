@@ -1670,3 +1670,61 @@ A row of a logic puzzle's pre-filled contents, submitted in `puzzle_contents` fo
 | name | String; the star's display name (present only when the row provides its name) |
 | coords | String; the star's right ascension and declination (present only when the row provides its coordinates) |
 
+## Enums
+
+<a name="Enums"/>
+
+The following enums define the allowed values for enum-typed parameters across events and the game state. Where the client's current code differs from the canonical values, that is noted.
+
+#### StarID
+
+The display name of a celestial object (`star_id` parameters). An open set: any star or celestial asset name in the game.
+
+#### Wavelengths
+
+`VISIBLE`, `BLUE`, `INFRARED`. Used by `wavelength_type` (wavelength_filter_unlocked) and the `wavelength_setting` game state field.
+
+#### Elements
+
+The spectral elements the spectrograph can detect: Hydrogen, Helium, Carbon, Iron, Calcium, Sodium, Magnesium, Oxygen, Titanium, and Lithium. Used by `spectral_elements` (Star structure) and `new_spectral_selection` (toggle_spectral_element).
+
+#### Categories
+
+The star identification categories: `BRIGHTNESS`, `SPECTRAL_TYPE`, `ELEMENTS`, `HISTORICAL`, `SPECTRAL_TYPE_DWARF`, `LUMINOSITY`. Used by the `category` parameter of the star identification events and `select_classification`.
+
+#### MagnitudeSettings
+
+`ABSOLUTE`, `APPARENT`. Used by `magnitude_setting` in the game state and `new_mode` in toggle_magnitude_mode. These are the correct values, matching the game's own `ApparentMagnitude`/`AbsoluteMagnitude` convention. **Known defect:** the code's `MagnitudeMode` enum also defines `RELATIVE`, and `Assets/Code/Analytics/Logging.cs` line 1410 currently emits `RELATIVE` instead of `APPARENT`; C2 fixes this.
+
+#### DocumentIDs
+
+The identifiers of the game's documents (`document_id` parameters). An open set: document asset titles.
+
+#### PostItIDs
+
+The identifiers of the game's post-its (`postit_id` parameters). An open set: post-it asset identifiers.
+
+#### Instruments
+
+The player's instruments: `PHOTOMETER`, `COLOR_METER`, `TEMPERATURE_METER`, `SPECTROMETER`, `PARALLAX`, `DECODER`, `COORDINATES`, `NONE`. Used by the `tool_name` parameter of the logic puzzle events.
+
+#### DataProperties
+
+The data types a puzzle can require the player to fill in: `NAME`, `COORDINATES`, `COLOR`, `APPARENT_MAGNITUDE`, `ABSOLUTE_MAGNITUDE`, `MATERIAL_SPECTRUM`, `TEMPERATURE`, `DISTANCE`, `HISTORICAL_COORDINATES`, `HISTORICAL_APPARENT_MAGNITUDE`, `BLUE_MAGNITUDE`, `INFRARED_MAGNITUDE`, `HISTORICAL_COLOR`, `COLOR_INDEX`. Used by `puzzle_properties`.
+
+#### Constellations
+
+The game's constellations: `URSA_MAJOR`, `ANDROMEDA`, `DRACO`, `ERIDANUS`, `HERCULES`, `HYDRA`, `LEO`, `ORION`, `PERSEUS`, `TAURUS`. Used by `constellation_id`.
+
+#### AudioBuses
+
+`MASTER`, `VOICE`, `MUSIC`, `SFX`. Used by `audio_bus` in set_volume.
+
+#### IdentificationTypes
+
+The identification type labels shown to the player: `BRIGHTNESS`, `SPECTRAL-TYPE`, `LUMINOSITY`. Used by `identification_type` (constellation_identification_assigned) and `known_data.identification_type` (click_select_star).
+
+#### ViewIDs
+
+The names of the game's camera view nodes, upper-case (`view_id` in switch_player_view). An open set: the view node names in the game.
+
