@@ -70,6 +70,7 @@ namespace Astro {
                 .Item(m_TelescopeOrientation.X)
                 .Item(m_TelescopeOrientation.Y)
                 .Item(m_TelescopeOrientation.Z);
+            m_JsonBuilder.EndArray();
             m_JsonBuilder.Field("locator_proximity_level", m_LocatorProximity);
             m_JsonBuilder.Field("wavelength_setting", EnumLookup.FirstWavelengthType(m_WavelengthFilter));
             m_JsonBuilder.Field("magnitude_setting", m_MagnitudeModeIsAbsolute ? "ABSOLUTE" : "APPARENT");
