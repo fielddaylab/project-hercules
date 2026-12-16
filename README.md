@@ -486,3 +486,457 @@ Fires when a displayed hint is hidden.
 | hint_id | Identifier of the hidden hint |
 
 
+<a name="TelescopeAndObservation"/>
+
+### Telescope & Observation
+
+1. [turn_telescope](#turn_telescope)
+2. [telescope_view_assigned](#telescope_view_assigned)
+3. [telescope_stencil_displayed](#telescope_stencil_displayed)
+4. [found_telescope_view](#found_telescope_view)
+5. [locator_closer](#locator_closer)
+6. [locator_further](#locator_further)
+7. [select_wavelength_mode](#select_wavelength_mode)
+8. [toggle_magnitude_mode](#toggle_magnitude_mode)
+
+<a name="turn_telescope"/>
+
+#### turn_telescope
+
+Fires when the player releases the telescope controls after turning the telescope.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| direction | Direction the telescope was turned |
+| new_orientation | The telescope's rotation quaternion at release, as an object with x, y, z, and w floats |
+
+
+<a name="telescope_view_assigned"/>
+
+#### telescope_view_assigned
+
+Fires when the game assigns the telescope a goal orientation for a constellation view.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| constellation_id | The assigned constellation |
+| goal_orientation | The goal orientation, stringified as a vector |
+
+
+<a name="telescope_stencil_displayed"/>
+
+#### telescope_stencil_displayed
+
+Fires when the constellation stencil overlay is displayed over the telescope view.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| constellation_id | The constellation shown in the stencil |
+| constellation | List of star_id values for the constellation's stars |
+| connected_stars | List of connected star pairs shown by the stencil, each an object with edgeA and edgeB star_id values |
+
+
+<a name="found_telescope_view"/>
+
+#### found_telescope_view
+
+Fires when the player finds the telescope view for an assigned constellation.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| constellation_id | The constellation found |
+| constellation | List of star_id values for the constellation's stars |
+
+
+<a name="locator_closer"/>
+
+#### locator_closer
+
+Fires when the locator reading moves closer to its target.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| new_proximity | Integer; the new locator proximity level |
+
+
+<a name="locator_further"/>
+
+#### locator_further
+
+Fires when the locator reading moves further from its target.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| new_proximity | Integer; the new locator proximity level |
+
+
+<a name="select_wavelength_mode"/>
+
+#### select_wavelength_mode
+
+Fires when the player selects a different wavelength viewing mode.
+
+**Not yet emitting.** No handler is registered for this event in `Assets/Code/Analytics/Logging.cs` yet. Switching the monitor filter currently only updates the game state field wavelength_setting without raising an event.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+
+
+<a name="toggle_magnitude_mode"/>
+
+#### toggle_magnitude_mode
+
+Fires when the player toggles the magnitude display between apparent and absolute.
+
+**Known defect:** Assets/Code/Analytics/Logging.cs line 1410 currently emits RELATIVE instead of APPARENT when absolute magnitude is off; C2 fixes this. ABSOLUTE/APPARENT is correct, matching the game's own ApparentMagnitude/AbsoluteMagnitude convention.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| new_mode | The new magnitude mode: ABSOLUTE or APPARENT |
+
+
+<a name="StarsAndIdentification"/>
+
+### Stars & Identification
+
+1. [star_assigned](#star_assigned)
+2. [star_highlighted](#star_highlighted)
+3. [star_unhighlighted](#star_unhighlighted)
+4. [hover_star](#hover_star)
+5. [click_select_star](#click_select_star)
+6. [constellation_identification_assigned](#constellation_identification_assigned)
+7. [select_classification](#select_classification)
+8. [toggle_spectral_element](#toggle_spectral_element)
+9. [click_submit_star_identification](#click_submit_star_identification)
+10. [star_identification_accepted](#star_identification_accepted)
+11. [star_identification_rejected](#star_identification_rejected)
+12. [points_needed_displayed](#points_needed_displayed)
+
+<a name="star_assigned"/>
+
+#### star_assigned
+
+Fires when the game assigns a star to the player.
+
+**Not yet emitting.** The logging handler is commented out in `Assets/Code/Analytics/Logging.cs`; C4 implements it.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| star_id | The assigned star |
+
+
+<a name="star_highlighted"/>
+
+#### star_highlighted
+
+Fires when a star becomes highlighted.
+
+**Not yet emitting.** The logging handler is commented out in `Assets/Code/Analytics/Logging.cs`; C4 implements it.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| star_id | The highlighted star |
+
+
+<a name="star_unhighlighted"/>
+
+#### star_unhighlighted
+
+Fires when a star stops being highlighted.
+
+**Not yet emitting.** The logging handler is commented out in `Assets/Code/Analytics/Logging.cs`; C4 implements it.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| star_id | The unhighlighted star |
+
+
+<a name="hover_star"/>
+
+#### hover_star
+
+Fires when the player hovers the cursor over a star.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| star_id | The hovered star |
+
+
+<a name="click_select_star"/>
+
+#### click_select_star
+
+Fires when the player clicks to select a star.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| star_data | The full record of the selected star; see the Star structure below |
+| known_data | List of classifications the player already knows about this star, each an object with identification_type and category |
+
+
+<a name="constellation_identification_assigned"/>
+
+#### constellation_identification_assigned
+
+Fires when the game assigns a constellation identification task.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| constellation_id | The assigned constellation |
+| constellation | List of star_id values for the constellation's stars |
+| points_needed | The number of points required to complete the identification (stringified integer) |
+| identification_type | The identification type accepted for this task |
+
+
+<a name="select_classification"/>
+
+#### select_classification
+
+Fires when the player selects a classification option.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| category | The identification category selected |
+| classification | The specific classification chosen |
+
+
+<a name="toggle_spectral_element"/>
+
+#### toggle_spectral_element
+
+Fires when the player toggles a spectral element on or off in the spectrograph.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| toggle | ON or OFF |
+| new_spectral_selection | List of element symbols selected after the toggle |
+
+
+<a name="click_submit_star_identification"/>
+
+#### click_submit_star_identification
+
+Fires when the player submits a star identification.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| star_id | The submitted star |
+| category | The identification category submitted |
+| classification | The submitted classification: a label, or a list of element symbols for spectral submissions |
+
+
+<a name="star_identification_accepted"/>
+
+#### star_identification_accepted
+
+Fires when a submitted star identification is accepted.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| star_id | The accepted star |
+| category | The identification category accepted |
+| earned_point | Boolean; whether the submission earned a point |
+
+
+<a name="star_identification_rejected"/>
+
+#### star_identification_rejected
+
+Fires when a submitted star identification is rejected.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| star_id | The rejected star |
+| category | The identification category submitted |
+| classification | The classification the player submitted |
+| correct_classification | The correct classification of the star |
+
+
+<a name="points_needed_displayed"/>
+
+#### points_needed_displayed
+
+Fires when the points required for a star identification are updated and displayed.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| points_needed | Integer; the total points required |
+| points_earned | Integer; the points earned so far |
+
+
+<a name="MeteorAreas"/>
+
+### Meteor Areas
+
+1. [meteor_area_assigned](#meteor_area_assigned)
+2. [meteor_area_highlighted](#meteor_area_highlighted)
+3. [meteor_area_unhighlighted](#meteor_area_unhighlighted)
+
+<a name="meteor_area_assigned"/>
+
+#### meteor_area_assigned
+
+Fires when a meteor area is assigned to the player.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+
+
+<a name="meteor_area_highlighted"/>
+
+#### meteor_area_highlighted
+
+Fires when a meteor area becomes highlighted.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+
+
+<a name="meteor_area_unhighlighted"/>
+
+#### meteor_area_unhighlighted
+
+Fires when a meteor area stops being highlighted.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+
+
