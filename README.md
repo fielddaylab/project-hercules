@@ -940,3 +940,359 @@ Fires when a meteor area stops being highlighted.
 | client_log_version | The client log schema version (currently `1`) |
 
 
+<a name="ReferenceGuide"/>
+
+### Reference Guide
+
+1. [click_open_reference_guide](#click_open_reference_guide)
+2. [click_dismiss_reference_guide](#click_dismiss_reference_guide)
+3. [zoom_reference_guide](#zoom_reference_guide)
+4. [unzoom_reference_guide](#unzoom_reference_guide)
+5. [select_reference_guide_tab](#select_reference_guide_tab)
+6. [turn_reference_page](#turn_reference_page)
+
+<a name="click_open_reference_guide"/>
+
+#### click_open_reference_guide
+
+Fires when the player opens the reference guide.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| page_id | The reference guide page that was opened |
+
+
+<a name="click_dismiss_reference_guide"/>
+
+#### click_dismiss_reference_guide
+
+Fires when the player closes the reference guide.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| page_id | The reference guide page that was closed |
+
+
+<a name="zoom_reference_guide"/>
+
+#### zoom_reference_guide
+
+Fires when the player zooms in on the reference guide.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| page_id | The page being zoomed |
+
+
+<a name="unzoom_reference_guide"/>
+
+#### unzoom_reference_guide
+
+Fires when the player zooms out of the reference guide.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| page_id | The page being unzoomed |
+
+
+<a name="select_reference_guide_tab"/>
+
+#### select_reference_guide_tab
+
+Fires when the player selects a different reference guide tab.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| tab_name | The selected tab |
+| new_page_id | The page shown after the tab change |
+
+
+<a name="turn_reference_page"/>
+
+#### turn_reference_page
+
+Fires when the player turns a page in the reference guide.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| direction | LEFT or RIGHT |
+| new_page_id | The page shown after the turn |
+
+
+<a name="LogicPuzzle"/>
+
+### Logic Puzzle
+
+1. [logic_puzzle_start](#logic_puzzle_start)
+2. [logic_puzzle_complete](#logic_puzzle_complete)
+3. [select_puzzle_cell](#select_puzzle_cell)
+4. [click_tool_load](#click_tool_load)
+5. [transfer_value_to_cell](#transfer_value_to_cell)
+6. [click_submit_puzzle](#click_submit_puzzle)
+7. [logic_puzzle_accepted](#logic_puzzle_accepted)
+8. [logic_puzzle_rejected](#logic_puzzle_rejected)
+
+<a name="logic_puzzle_start"/>
+
+#### logic_puzzle_start
+
+Fires when a logic puzzle begins.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| puzzle_info | List of the puzzle's clues |
+| puzzle_id | Identifier of the puzzle |
+| puzzle_contents | List of the puzzle's pre-filled rows; see the PuzzleRow structure below |
+| puzzle_properties | List of data properties the player must fill in for the puzzle |
+
+
+<a name="logic_puzzle_complete"/>
+
+#### logic_puzzle_complete
+
+Fires when a logic puzzle is completed.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| puzzle_id | Identifier of the completed puzzle |
+
+
+<a name="select_puzzle_cell"/>
+
+#### select_puzzle_cell
+
+Fires when the player selects a cell in the logic puzzle.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| tool_name | The instrument in use |
+| star_id | The star currently in the selected cell slot |
+| value | The value held by the selected cell (optional) |
+
+
+<a name="click_tool_load"/>
+
+#### click_tool_load
+
+Fires when the player loads a value from an instrument into the puzzle.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| tool_name | The instrument used |
+| star_id | The currently selected star |
+| value | The value loaded from the instrument |
+
+
+<a name="transfer_value_to_cell"/>
+
+#### transfer_value_to_cell
+
+Fires when the player transfers a value into a puzzle cell.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| tool_name | The instrument used |
+| star_id | The star in the target cell slot |
+| value | The transferred value |
+| source_star | The star the value was transferred from |
+
+
+<a name="click_submit_puzzle"/>
+
+#### click_submit_puzzle
+
+Fires when the player submits the logic puzzle.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| puzzle_id | Identifier of the submitted puzzle |
+| puzzle_contents | List of the puzzle's rows at submission; see the PuzzleRow structure below |
+
+
+<a name="logic_puzzle_accepted"/>
+
+#### logic_puzzle_accepted
+
+Fires when a submitted logic puzzle is accepted.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| puzzle_id | Identifier of the accepted puzzle |
+
+
+<a name="logic_puzzle_rejected"/>
+
+#### logic_puzzle_rejected
+
+Fires when a submitted logic puzzle is rejected.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| puzzle_id | Identifier of the rejected puzzle |
+| incorrect_stars | List of star_id values for the stars placed incorrectly |
+| new_puzzle_contents | List of the puzzle's rows after the rejected submission |
+
+
+<a name="Decoder"/>
+
+### Decoder
+
+1. [set_decoder_letter](#set_decoder_letter)
+2. [submit_decoder_guess](#submit_decoder_guess)
+3. [decoder_guess_accepted](#decoder_guess_accepted)
+4. [decoder_guess_rejected](#decoder_guess_rejected)
+
+Handlers for these events are defined in `Assets/Code/Analytics/Logging.cs` but are not yet registered in RegisterEvents (wiring pending).
+
+<a name="set_decoder_letter"/>
+
+#### set_decoder_letter
+
+Fires when the player sets a letter in the decoder.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| index | Integer (0 to 4); the decoder slot that was set |
+| letter | The letter placed in the slot |
+| new_sequence | The full decoder sequence after the change |
+
+
+<a name="submit_decoder_guess"/>
+
+#### submit_decoder_guess
+
+Fires when the player submits a decoder guess.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| sequence | The guessed sequence |
+
+
+<a name="decoder_guess_accepted"/>
+
+#### decoder_guess_accepted
+
+Fires when a decoder guess is accepted.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+
+
+<a name="decoder_guess_rejected"/>
+
+#### decoder_guess_rejected
+
+Fires when a decoder guess is rejected.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+
+
