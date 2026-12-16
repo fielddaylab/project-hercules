@@ -1296,3 +1296,320 @@ Fires when a decoder guess is rejected.
 | client_log_version | The client log schema version (currently `1`) |
 
 
+<a name="DocumentsAndPostIts"/>
+
+### Documents & Post-its
+
+1. [new_document_received](#new_document_received)
+2. [click_view_document](#click_view_document)
+3. [click_document_flip](#click_document_flip)
+4. [click_dismiss_document](#click_dismiss_document)
+5. [postit_received](#postit_received)
+6. [click_dismiss_postit](#click_dismiss_postit)
+7. [grab_post_it](#grab_post_it)
+8. [place_post_it](#place_post_it)
+9. [post_it_match_accepted](#post_it_match_accepted)
+10. [post_it_match_rejected](#post_it_match_rejected)
+
+<a name="new_document_received"/>
+
+#### new_document_received
+
+Fires when the player receives a new document.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| document_id | Identifier (title) of the received document |
+| text_content | The document's text content (planned; currently commented out in Assets/Code/Analytics/Logging.cs) |
+
+
+<a name="click_view_document"/>
+
+#### click_view_document
+
+Fires when the player views a document.
+
+**Known defect:** LogClickViewDocument in Assets/Code/Analytics/Logging.cs currently emits new_document_received instead of click_view_document, so viewing a document is indistinguishable from receiving one. C3 fixes this; the intended behaviour is a distinct click_view_document event for viewing an already-received document.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| document_id | Identifier (title) of the viewed document |
+| text_content | The document's text content (planned; currently commented out in Assets/Code/Analytics/Logging.cs) |
+
+
+<a name="click_document_flip"/>
+
+#### click_document_flip
+
+Fires when the player flips a document over.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| document_id | Identifier (title) of the flipped document |
+| to_side | FRONT or BACK; the side flipped to |
+| text_content | The text content of the side shown (planned; currently commented out in Assets/Code/Analytics/Logging.cs) |
+
+
+<a name="click_dismiss_document"/>
+
+#### click_dismiss_document
+
+Fires when the player dismisses a document.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+
+
+<a name="postit_received"/>
+
+#### postit_received
+
+Fires when the player receives a new post-it.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| postit_id | Identifier of the received post-it |
+| text_content | The post-it's text content (planned; currently commented out in Assets/Code/Analytics/Logging.cs) |
+
+
+<a name="click_dismiss_postit"/>
+
+#### click_dismiss_postit
+
+Fires when the player dismisses a post-it.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| postit_id | Identifier of the dismissed post-it |
+
+
+<a name="grab_post_it"/>
+
+#### grab_post_it
+
+Fires when the player picks up a post-it.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| postit_id | Identifier of the picked-up post-it |
+
+
+<a name="place_post_it"/>
+
+#### place_post_it
+
+Fires when the player places a held post-it down.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| postit_id | Identifier of the placed post-it |
+| target_id | Where the post-it was placed: a document identifier, or BOARD |
+| correct_target | The document the post-it belongs to |
+
+
+<a name="post_it_match_accepted"/>
+
+#### post_it_match_accepted
+
+Fires when a placed post-it matches its target.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| postit_id | Identifier of the matched post-it |
+
+
+<a name="post_it_match_rejected"/>
+
+#### post_it_match_rejected
+
+Fires when a placed post-it does not match its target.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| postit_id | Identifier of the misplaced post-it |
+| target_id | Where the post-it was placed: a document identifier, or BOARD |
+| correct_target | The document the post-it belongs to |
+
+
+<a name="Radio"/>
+
+### Radio
+
+1. [start_radio_adjust](#start_radio_adjust)
+2. [end_radio_adjust](#end_radio_adjust)
+3. [radio_secret_found](#radio_secret_found)
+
+<a name="start_radio_adjust"/>
+
+#### start_radio_adjust
+
+Fires when the player begins adjusting the radio.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| radio_frequency | The radio frequency when tuning started |
+
+
+<a name="end_radio_adjust"/>
+
+#### end_radio_adjust
+
+Fires when the player stops adjusting the radio.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| radio_frequency | The final radio frequency |
+
+
+<a name="radio_secret_found"/>
+
+#### radio_secret_found
+
+Fires when the player tunes the radio to a secret frequency.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| message_id | Identifier of the secret message found |
+| radio_frequency | The frequency the secret was found at |
+
+
+<a name="Settings"/>
+
+### Settings
+
+1. [set_volume](#set_volume)
+2. [toggle_fullscreen](#toggle_fullscreen)
+3. [toggle_camera_drift](#toggle_camera_drift)
+
+Handlers for these events are defined in `Assets/Code/Analytics/Logging.cs` but are not yet registered in RegisterEvents (wiring pending).
+
+<a name="set_volume"/>
+
+#### set_volume
+
+Fires when the player changes a volume setting.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| audio_bus | MASTER, VOICE, MUSIC, or SFX |
+| new_volume | The new volume level (float) |
+
+
+<a name="toggle_fullscreen"/>
+
+#### toggle_fullscreen
+
+Fires when the player toggles fullscreen mode.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| toggled | ON or OFF |
+
+
+<a name="toggle_camera_drift"/>
+
+#### toggle_camera_drift
+
+Fires when the player toggles camera drift.
+
+| Parameter | Description |
+| --- | --- |
+| event_sequence_index | Sequence index of the current event, assigned by the OGD core |
+| user_id | The player's user code, assigned when the session starts |
+| app_id | The game's application identifier |
+| app_version | The game's application version |
+| app_branch | The build branch the game was built from |
+| client_log_version | The client log schema version (currently `1`) |
+| toggled | ON or OFF |
+
+
