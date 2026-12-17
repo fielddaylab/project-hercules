@@ -954,8 +954,8 @@ Fires when the player drops a post-it onto a target.
 | Parameter | Description |
 | --- | --- |
 | postit_id | Identifier of the placed post-it (`PostItIDs` value) |
-| target_id | Where the post-it was placed: a `DocumentIDs` value, or `BOARD` for the board itself |
-| correct_target | The correct target for this post-it (`DocumentIDs` value) |
+| target_id | The slot the post-it was placed on (a `DocumentIDs` value) |
+| correct_target | The correct target for this post-it (a `DocumentIDs` value), or `BOARD` when the post-it was placed on the board rather than a slot — `Logging.cs` applies the `BOARD` fallback to this field, not to `target_id` |
 
 <a name="post_it_match_accepted"/>
 
@@ -976,8 +976,8 @@ Fires when a placed post-it does not match its target.
 | Parameter | Description |
 | --- | --- |
 | postit_id | Identifier of the misplaced post-it (`PostItIDs` value) |
-| target_id | Where the post-it was placed: a `DocumentIDs` value, or `BOARD` |
-| correct_target | The correct target for this post-it (`DocumentIDs` value) |
+| target_id | The slot the post-it was placed on (a `DocumentIDs` value) |
+| correct_target | The correct target for this post-it (a `DocumentIDs` value), or `BOARD` when the post-it was placed on the board rather than a slot — `Logging.cs` applies the `BOARD` fallback to this field, not to `target_id` |
 
 
 <a name="Radio"/>
@@ -1075,7 +1075,7 @@ A `game_state` snapshot is submitted alongside every event upload, so the data t
 | current_level | The level the player is currently on |
 | unlocked_tools | Names of the instruments the player has unlocked |
 | unlocked_wavelengths | Wavelength filters the player has unlocked (`Wavelengths` values) |
-| telescope_orientation | The telescope's orientation as a quaternion object with `x`, `y`, `z`, `w` fields |
+| telescope_orientation | The telescope's orientation, emitted as an ordered JSON **array** of the four quaternion components in `[W, X, Y, Z]` order — not an object with named fields |
 | locator_proximity_level | The locator's current proximity level toward the target view |
 | wavelength_setting | The wavelength filter currently selected for observation (`Wavelengths` value) |
 | magnitude_setting | The current magnitude display mode: `ABSOLUTE` or `APPARENT` |
@@ -1161,9 +1161,11 @@ Identifiers of the documents in `Assets/_Assets/Data/Documents` (emitted as the 
 
 #### PostItIDs
 
-Identifiers of the post-it documents that can be moved on the document board. These are drawn from the `DocumentIDs` set (the postcard documents):
+Identifiers of the post-it documents that can be moved on the document board. **This is not a fixed list.** `DocumentBoardState` dispatches the post-it events from the asset's `IsStickyNote` flag, so the set is every document asset marked as a sticky note — the postcards *and* the day questions:
 
-`DadUrsaPostcard`, `Day2DadIcecubePostcard`, `Day3ElijahPostcard`, `Day4ElijahPostcard`, `Day5Postcard`, `HerculesPostcard`
+`DadUrsaPostcard`, `Day2DadIcecubePostcard`, `Day2Question`, `Day2Question2`, `Day3ElijahPostcard`, `Day3Question`, `Day4ElijahPostcard`, `Day4Question`, `Day5Postcard`, `Day5Question`, `HerculesPostcard`
+
+When analysing, treat any `DocumentIDs` value whose asset has `IsStickyNote` set as a valid post-it id rather than matching against this list.
 
 #### Constellations
 
