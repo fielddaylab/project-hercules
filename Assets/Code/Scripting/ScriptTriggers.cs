@@ -91,7 +91,13 @@ namespace Astro {
 
             state.DayIndex += 1;
 
-            AstroGame.Events.Dispatch(GameEvents.AccessLevelUnlocked, state.DayIndex);
+            // access_level_unlocked is deliberately NOT dispatched here. A day boundary is not an
+            // access-level grant: Day1.leaf awards clearance level 1 from its ClearanceUpgrade /
+            // ClearanceUpgradeTrigger nodes during play, before LoadNextDay runs. Firing on DayIndex
+            // both missed the real unlock and invented one per day, so the data was wrong rather than
+            // merely absent. Emitting it correctly needs a Leaf-side hook at the point of the grant
+            // (a content change); LogAccessLevelUnlocked and GameEvents.AccessLevelUnlocked remain
+            // in place for that hook to use.
 
             DayConfigAsset day = Find.NamedAsset<DayConfigAsset>(story.Days[state.DayIndex]);
 #if DEVELOPMENT

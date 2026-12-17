@@ -43,6 +43,9 @@ namespace Astro {
         private int m_LocatorProximity;
         private CelestialObjectVisMask m_WavelengthFilter;
         private bool m_MagnitudeModeIsAbsolute;
+        // Last wavelength mask actually reported by select_wavelength_mode, so forced resets
+        // that do not change the mask are not logged as player selections.
+        private CelestialObjectVisMask m_LastWavelengthMode;
         private int m_PointsNeeded;
         private int m_PointsEarned;
         private StarLogData m_SelectedStar;
@@ -1448,7 +1451,14 @@ namespace Astro {
 
         //select_wavelength_mode:
         //* new_mode : VISIBLE | BLUE | INFRARED
+        // Guard: WavelengthToggleSystem dispatches MonitorSwitchedFilter even when
+        // WorldPositionState's forced visible-mode reset leaves the mask unchanged, which recorded
+        // a player 'selection' with no player input. Emit only on an actual change.
         private void LogSelectWavelengthMode(CelestialObjectVisMask newMode) {
+            if (newMode == m_LastWavelengthMode) {
+                return;
+            }
+            m_LastWavelengthMode = newMode;
             m_Log.BeginEvent("select_wavelength_mode");
             m_Log.EventParam("new_mode", EnumLookup.FirstWavelengthType(newMode));
             m_Log.SubmitEvent();
