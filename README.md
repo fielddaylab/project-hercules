@@ -104,7 +104,7 @@ Fires when the player resumes gameplay.
 
 This event has no event-specific parameters; it carries only the [common event fields](#CommonEventFields).
 
-> **Known defect (fixed by C3):** this name is currently emitted by two different methods — `LogClickContinueGame` (title-screen *Continue*) and `LogClickResumeGame` (un-pausing from the pause menu) — so the two actions are indistinguishable in the data. C3 splits them into distinct event names.
+> **Known defect (known defect, fix pending):** this name is currently emitted by two different methods — `LogClickContinueGame` (title-screen *Continue*) and `LogClickResumeGame` (un-pausing from the pause menu) — so the two actions are indistinguishable in the data. C3 splits them into distinct event names.
 
 <a name="click_options_menu"/>
 
@@ -426,7 +426,7 @@ Fires when the player toggles between absolute and apparent magnitude display.
 | --- | --- |
 | new_mode | The new magnitude mode: `ABSOLUTE` or `APPARENT` |
 
-> **Known defect (fixed by C2):** the correct values are `ABSOLUTE` and `APPARENT`, matching the game's own `ApparentMagnitude`/`AbsoluteMagnitude` convention (David + Luke, 2026-12-15), but `Logging.cs` line 1410 currently emits `RELATIVE` instead of `APPARENT`.
+> **Known defect (known defect, fix pending):** the correct values are `ABSOLUTE` and `APPARENT`, matching the game's own `ApparentMagnitude`/`AbsoluteMagnitude` convention, but `Logging.cs` line 1410 currently emits `RELATIVE` instead of `APPARENT`.
 
 
 <a name="StarsIdentification"/>
@@ -548,7 +548,7 @@ Fires when the player submits a star identification for review.
 | --- | --- |
 | star_id | The submitted star's display name |
 | category | The identification category submitted (`Categories` value) |
-| classification | The submitted classification: a label string, or an element list for spectral submissions |
+| classification | The submitted classification: a label, or the element symbols for spectral submissions. **Serialized as a string**, not as JSON — `Logging.cs` submits it with `EventParam`, so the value arrives as text that must be parsed client-side, unlike `new_puzzle_contents` which uses `EventParamJson`. |
 
 <a name="star_identification_accepted"/>
 
@@ -572,7 +572,7 @@ Fires when a submitted star identification is rejected (duplicate, incorrect, or
 | --- | --- |
 | star_id | The rejected star's display name |
 | category | The rejected identification category (`Categories` value) |
-| classification | The rejected classification as submitted |
+| classification | The rejected classification as submitted. **Serialized as a string**, not as JSON — `Logging.cs` submits it with `EventParam`, so the value arrives as text that must be parsed client-side, unlike `new_puzzle_contents` which uses `EventParamJson`. |
 | correct_classification | The correct classification for that category |
 
 <a name="points_needed_displayed"/>
@@ -718,7 +718,7 @@ Fires when a logic puzzle is presented to the player.
 | puzzle_info | List of objects, each with a `clue` field: the puzzle's clue texts |
 | puzzle_id | Identifier of the puzzle |
 | puzzle_contents | List of objects, each with a `row` field holding `name` and `coords`: the puzzle's provided row data (see [PuzzleRow](#puzzlerow)) |
-| puzzle_properties | List of `DataProperties` values the puzzle requires the player to determine |
+| puzzle_properties | The `DataProperties` values the puzzle requires the player to determine. **Serialized as a string**, not as JSON — `Logging.cs` submits it with `EventParam`, so the value arrives as text that must be parsed client-side, unlike `new_puzzle_contents` which uses `EventParamJson`. |
 
 <a name="logic_puzzle_complete"/>
 
@@ -797,7 +797,7 @@ Fires when a submitted logic puzzle is rejected.
 | Parameter | Description |
 | --- | --- |
 | puzzle_id | Identifier of the rejected puzzle |
-| incorrect_stars | List of objects, each with a `star_id` field: the stars in the incorrect rows |
+| incorrect_stars | The stars in the incorrect rows, each carrying a `star_id`. **Serialized as a string**, not as JSON — `Logging.cs` submits it with `EventParam`, so the value arrives as text that must be parsed client-side, unlike `new_puzzle_contents` which uses `EventParamJson`. |
 | new_puzzle_contents | List of objects, each with a `row` field holding `name` and `coords`: the puzzle state after rejection |
 
 
@@ -892,7 +892,7 @@ Fires when the player views a document they already have.
 | --- | --- |
 | document_id | Identifier of the viewed document (`DocumentIDs` value) |
 
-> **Known defect (fixed by C3):** the `LogClickViewDocument` method currently emits `new_document_received`, so viewing a document is indistinguishable from receiving one. C3 makes it emit its own `click_view_document` event.
+> **Known defect (known defect, fix pending):** the `LogClickViewDocument` method currently emits `new_document_received`, so viewing a document is indistinguishable from receiving one. C3 makes it emit its own `click_view_document` event.
 
 <a name="click_document_flip"/>
 
@@ -1086,7 +1086,7 @@ A `game_state` snapshot is submitted alongside every event upload, so the data t
 | seconds_from_launch | Seconds elapsed since the game launched |
 | documents | The documents the player currently possesses |
 
-> **Known discrepancy (fixed by C2):** the current `Logging.cs` emits the pre-reconciliation key names `unlocked_filters`, `locator_proximity`, `wavelength_filter`, `magnitude_mode`, `points_needed`, and `points_earned`, and does not yet emit `seconds_from_launch` or `documents`. C2 renames the emitted keys to the canonical names above and adds the missing fields. The engine's `astro_known_gaps.json` declares this mismatch until then.
+> **Known discrepancy (known defect, fix pending):** the current `Logging.cs` emits the pre-reconciliation key names `unlocked_filters`, `locator_proximity`, `wavelength_filter`, `magnitude_mode`, `points_needed`, and `points_earned`, and does not yet emit `seconds_from_launch` or `documents`. C2 renames the emitted keys to the canonical names above and adds the missing fields. The engine's `astro_known_gaps.json` declares this mismatch until then.
 
 ## Structures
 
@@ -1151,7 +1151,7 @@ Identification categories: `BRIGHTNESS`, `SPECTRAL_TYPE`, `ELEMENTS`, `HISTORICA
 
 `ABSOLUTE`, `APPARENT`
 
-> **Known defect (fixed by C2):** `Logging.cs` line 1410 currently emits `RELATIVE` instead of `APPARENT` when magnitude mode is apparent. `ABSOLUTE` and `APPARENT` are correct (David + Luke, 2026-12-15).
+> **Known defect (known defect, fix pending):** `Logging.cs` line 1410 currently emits `RELATIVE` instead of `APPARENT` when magnitude mode is apparent. `ABSOLUTE` and `APPARENT` are correct.
 
 #### DocumentIDs
 
