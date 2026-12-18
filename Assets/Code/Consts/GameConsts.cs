@@ -35,6 +35,9 @@ public static class GameEvents {
     public static readonly StringHash32 GameResumed = "game-resumed";
 
     public static readonly StringHash32 MonitorSwitchedFilter = "monitor-switched-filter";
+    // Raised ONLY when the player clicks a wavelength toggle. MonitorSwitchedFilter also fires
+    // for programmatic and forced resets, so analytics must not treat it as a player action.
+    public static readonly StringHash32 PlayerSelectedWavelength = "player-selected-wavelength"; // CelestialObjectVisMask mask
     public static readonly StringHash32 OnStarSelected = "monitor-star-selected";
     public static readonly StringHash32 InstrumentUnlocked = "instrument-unlocked";
 
@@ -53,6 +56,7 @@ public static class GameEvents {
     public static readonly StringHash32 TitleContinueGameClicked = "title-continue-game-clicked";
     public static readonly StringHash32 TitleOptionsClicked = "title-options-game-clicked";
     public static readonly StringHash32 GameStart = "game-start"; // bool fromResume
+    public static readonly StringHash32 ClickBeginLevel = "click-begin-level"; // int levelId
     public static readonly StringHash32 LevelStart = "level-start"; // int levelNum
     public static readonly StringHash32 LevelEnd = "level-end"; // int levelNum
     public static readonly StringHash32 ClickPauseGame = "click-pause-game";

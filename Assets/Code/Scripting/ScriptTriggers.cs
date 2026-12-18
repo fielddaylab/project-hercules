@@ -90,6 +90,10 @@ namespace Astro {
             Game.Events.Dispatch(GameEvents.BeforeNextDayLoad);
 
             state.DayIndex += 1;
+
+            // No access_level_unlocked event: game_state already carries current_level, unlocked_tools
+            // and unlocked_wavelengths on every submission, and a day boundary is not an unlock anyway.
+
             DayConfigAsset day = Find.NamedAsset<DayConfigAsset>(story.Days[state.DayIndex]);
 #if DEVELOPMENT
             Log.Msg("[ScriptTriggers > LoadNextDay] Loading day '{0}'", day.name);

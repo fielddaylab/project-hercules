@@ -266,6 +266,7 @@ namespace Astro {
                 .Register(GameEvents.TitleContinueGameClicked, LogClickContinueGame)
                 .Register(GameEvents.TitleOptionsClicked, LogClickOptionsMenu)
                 .Register<bool>(GameEvents.GameStart, LogGameStart)
+                .Register<int>(GameEvents.ClickBeginLevel, LogClickBeginLevel)
                 .Register<int>(GameEvents.LevelStart, LogLevelStart)
                 .Register<int>(GameEvents.LevelEnd, LogLevelEnd)
                 .Register(GameEvents.ClickPauseGame, LogClickPauseGame)
@@ -330,6 +331,7 @@ namespace Astro {
                 .Register<StringPair>(GameEvents.PlacePostit, LogPlacePostit)
                 .Register(GameEvents.PostitMatchAccepted, LogPostitMatchAccepted)
                 .Register(GameEvents.PostitMatchRejected, LogPostitMatchRejected)
+                .Register<CelestialObjectVisMask>(GameEvents.PlayerSelectedWavelength, LogSelectWavelengthMode)
                 .Register(GameEvents.ToggleMagMode, LogToggleMagMode)
                 .Register(GameEvents.SwitchPlayerView, LogSwitchPlayerView)
                 ;
@@ -469,6 +471,14 @@ namespace Astro {
             m_Log.SubmitEvent();
         }
        
+        //click_begin_level/
+        //* level_id
+        private void LogClickBeginLevel(int levelId) {
+            m_Log.BeginEvent("click_begin_level");
+            m_Log.EventParam("level_id", levelId);
+            m_Log.SubmitEvent();
+        }
+
         //level_start/
         //* level_number
         private void LogLevelStart(int levelNum) {
@@ -1346,10 +1356,22 @@ namespace Astro {
         //* document_id
         //* text_content
         private void LogClickViewDocument() {
-            m_Log.BeginEvent("new_document_received");
+            m_WorkingStringBuilder.Clear();
+
+            DocumentAsset asset = string.IsNullOrEmpty(m_LastKnownDocTitle) ? null : Find.NamedAsset<DocumentAsset>(m_LastKnownDocTitle);
+            if (asset != null) {
+                for (int i = 0; i < asset.TextFields.Length; i++) {
+                    if (i > 0) { m_WorkingStringBuilder.Append('\n'); }
+                    m_WorkingStringBuilder.Append(asset.TextFields[i]);
+                }
+            }
+
+            m_Log.BeginEvent("click_view_document");
             m_Log.EventParam("document_id", m_LastKnownDocTitle);
-            // m_Log.EventParam("text_content", doc.Contents);
+            m_Log.EventParam("text_content", m_WorkingStringBuilder.ToString());
             m_Log.SubmitEvent();
+
+            m_WorkingStringBuilder.Clear();
         }
 
 
@@ -1413,6 +1435,14 @@ namespace Astro {
             m_Log.EventParam("postit_id", m_LastKnownMovedDoc);
             m_Log.EventParam("target_id", m_LastKnownPostitTargetPair.FirstStr);
             m_Log.EventParam("correct_target", m_LastKnownPostitTargetPair.SecondStr);
+            m_Log.SubmitEvent();
+        }
+
+        //select_wavelength_mode:
+        //* new_mode : VISIBLE | BLUE | INFRARED
+        private void LogSelectWavelengthMode(CelestialObjectVisMask newMode) {
+            m_Log.BeginEvent("select_wavelength_mode");
+            m_Log.EventParam("new_mode", EnumLookup.FirstWavelengthType(newMode));
             m_Log.SubmitEvent();
         }
 
