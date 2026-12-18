@@ -91,18 +91,8 @@ namespace Astro {
 
             state.DayIndex += 1;
 
-            // access_level_unlocked is deliberately NOT emitted. It used to fire here on every day
-            // increment, but Day1.leaf grants clearance mid-day from its ClearanceUpgrade /
-            // ClearanceUpgradeTrigger nodes, so keying it to DayIndex both missed the real unlock and
-            // invented one per day boundary.
-            //
-            // It is not re-pointed anywhere, and no Leaf hook is owed: game_state already answers the
-            // question. current_level is maintained by Logging.UpdateCurrentLevel from level_start, and
-            // ships on every SubmitGameState next to unlocked_tools and unlocked_wavelengths, which are
-            // the concrete grants a clearance upgrade confers. A separate event would restate that from
-            // a less reliable trigger. (David, 2026-12-16: avoid Leaf for events; if the clearance level
-            // matters it will be in game state somewhere.) LogAccessLevelUnlocked and the GameEvents
-            // constant remain only because the schema still lists the event name.
+            // No access_level_unlocked event: game_state already carries current_level, unlocked_tools
+            // and unlocked_wavelengths on every submission, and a day boundary is not an unlock anyway.
 
             DayConfigAsset day = Find.NamedAsset<DayConfigAsset>(story.Days[state.DayIndex]);
 #if DEVELOPMENT

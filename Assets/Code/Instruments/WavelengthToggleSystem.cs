@@ -25,6 +25,8 @@ namespace Astro {
                     }
 
                     WavelengthToggleUtility.SetMask(state, btn.Primary.Mask);
+                    // Player intent: this is the only wavelength path driven by a click.
+                    AstroGame.Events.Dispatch(GameEvents.PlayerSelectedWavelength, EvtArgs.Create(btn.Primary.Mask));
                     return;
                 }
             }

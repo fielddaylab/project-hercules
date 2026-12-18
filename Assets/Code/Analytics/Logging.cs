@@ -43,9 +43,6 @@ namespace Astro {
         private int m_LocatorProximity;
         private CelestialObjectVisMask m_WavelengthFilter;
         private bool m_MagnitudeModeIsAbsolute;
-        // Last wavelength mask actually reported by select_wavelength_mode, so forced resets
-        // that do not change the mask are not logged as player selections.
-        private CelestialObjectVisMask m_LastWavelengthMode;
         private int m_PointsNeeded;
         private int m_PointsEarned;
         private StarLogData m_SelectedStar;
@@ -269,7 +266,6 @@ namespace Astro {
                 .Register(GameEvents.TitleOptionsClicked, LogClickOptionsMenu)
                 .Register<bool>(GameEvents.GameStart, LogGameStart)
                 .Register<int>(GameEvents.ClickBeginLevel, LogClickBeginLevel)
-                .Register<int>(GameEvents.AccessLevelUnlocked, LogAccessLevelUnlocked)
                 .Register<int>(GameEvents.LevelStart, LogLevelStart)
                 .Register<int>(GameEvents.LevelEnd, LogLevelEnd)
                 .Register(GameEvents.ClickPauseGame, LogClickPauseGame)
@@ -334,7 +330,7 @@ namespace Astro {
                 .Register<StringPair>(GameEvents.PlacePostit, LogPlacePostit)
                 .Register(GameEvents.PostitMatchAccepted, LogPostitMatchAccepted)
                 .Register(GameEvents.PostitMatchRejected, LogPostitMatchRejected)
-                .Register<CelestialObjectVisMask>(GameEvents.MonitorSwitchedFilter, LogSelectWavelengthMode)
+                .Register<CelestialObjectVisMask>(GameEvents.PlayerSelectedWavelength, LogSelectWavelengthMode)
                 .Register(GameEvents.ToggleMagMode, LogToggleMagMode)
                 .Register(GameEvents.SwitchPlayerView, LogSwitchPlayerView)
                 ;
@@ -479,14 +475,6 @@ namespace Astro {
         private void LogClickBeginLevel(int levelId) {
             m_Log.BeginEvent("click_begin_level");
             m_Log.EventParam("level_id", levelId);
-            m_Log.SubmitEvent();
-        }
-
-        //access_level_unlocked/
-        //* access_level
-        private void LogAccessLevelUnlocked(int accessLevel) {
-            m_Log.BeginEvent("access_level_unlocked");
-            m_Log.EventParam("access_level", accessLevel);
             m_Log.SubmitEvent();
         }
 
@@ -1451,14 +1439,7 @@ namespace Astro {
 
         //select_wavelength_mode:
         //* new_mode : VISIBLE | BLUE | INFRARED
-        // Guard: WavelengthToggleSystem dispatches MonitorSwitchedFilter even when
-        // WorldPositionState's forced visible-mode reset leaves the mask unchanged, which recorded
-        // a player 'selection' with no player input. Emit only on an actual change.
         private void LogSelectWavelengthMode(CelestialObjectVisMask newMode) {
-            if (newMode == m_LastWavelengthMode) {
-                return;
-            }
-            m_LastWavelengthMode = newMode;
             m_Log.BeginEvent("select_wavelength_mode");
             m_Log.EventParam("new_mode", EnumLookup.FirstWavelengthType(newMode));
             m_Log.SubmitEvent();
